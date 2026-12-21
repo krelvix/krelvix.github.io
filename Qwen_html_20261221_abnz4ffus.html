@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Официальный сайт Krelvix Interactive Studio — тактические 3D-шутеры и киберпанк-roguelite. Tactical Arena и Tactical Sector: APK, онлайн-версии, гайды и сообщество.">
+<meta name="theme-color" content="#0D151E">
+<title>Krelvix — Официальный сайт Krelvix Interactive Studio</title>
+<meta name="description" content="Официальный сайт игровой инди-студии Krelvix Interactive Studio. Скачать Tactical Arena на Android, играть онлайн в Tactical Arena и Tactical Sector.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 93,28 93,72 50,95 7,72 7,28' fill='%230D151E' stroke='%23FF5500' stroke-width='8'/%3E%3Ctext x='50' y='67' font-family='Arial,sans-serif' font-weight='bold' font-size='52' fill='%23FF5500' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3 42 13.5v21L24 45 6 34.5v-21Z' fill='%23FF5500'/%3E%3Cpath d='M18.5 15.5v17M30.5 15.5l-11.5 9 11.5 8.5' stroke='%230D151E' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   KRELVIX INTERACTIVE STUDIO — официальный сайт
+   Палитра: #0D151E / #15202B / #FF5500 / #38BDF8
+   ============================================================ */
+:root{
+  --bg:#0D151E;
+  --panel:rgba(21,32,43,.8);
+  --panel-strong:rgba(21,32,43,.94);
+  --orange:#FF5500;
+  --orange-l:#FF8A3D;
+  --cyan:#38BDF8;
+  --cyan-l:#7DD7FC;
+  --text:#E8F1F8;
+  --muted:#8FA3B8;
+  --dim:#5F7A94;
+  --line:rgba(56,189,248,.16);
+  --line-strong:rgba(56,189,248,.35);
+  --radius:18px;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;
+  --header-h:76px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+::selection{background:rgba(255,85,0,.55);color:#fff}
+a{color:var(--cyan-l);text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:#0A1118}
+::-webkit-scrollbar-thumb{background:#223447;border-radius:6px;border:2px solid #0A1118}
+::-webkit-scrollbar-thumb:hover{background:#2E455E}
+
+/* ---------- Фоновые слои ---------- */
+.bg-glow{
+  position:fixed;inset:0;z-index:-4;pointer-events:none;
+  background:
+    radial-gradient(620px 440px at 12% 6%,rgba(255,85,0,.13),transparent 65%),
+    radial-gradient(760px 560px at 90% 84%,rgba(56,189,248,.12),transparent 65%),
+    radial-gradient(520px 400px at 80% 10%,rgba(56,189,248,.07),transparent 60%);
+}
+.bg-grid{
+  position:fixed;inset:-60px;z-index:-3;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(56,189,248,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,189,248,.055) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 32%,#000 28%,transparent 80%);
+  mask-image:radial-gradient(ellipse at 50% 32%,#000 28%,transparent 80%);
+  animation:gridMove 28s linear infinite;
+}
+@keyframes gridMove{to{transform:translate(44px,44px)}}
+#bgCanvas{position:fixed;inset:0;z-index:-2;pointer-events:none}
+
+/* ---------- Утилиты ---------- */
+.container{width:min(1200px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono)}
+.glass{
+  background:var(--panel);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  backdrop-filter:blur(12px) saturate(140%);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 12px 40px rgba(0,0,0,.35);
+}
+.section{padding:74px 0}
+.section-head{margin-bottom:38px;max-width:760px}
+.overline{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:12px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--orange-l);margin-bottom:12px;
+}
+.overline::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--orange),transparent);border-radius:2px}
+.section-title{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:.5px;line-height:1.2}
+.section-title .accent{color:var(--cyan-l)}
+.section-sub{color:var(--muted);margin-top:10px;font-size:15.5px}
+.ico{width:19px;height:19px;flex:none}
+
+/* Reveal-анимации (включаются только при активном JS) */
+.reveal-init .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.9,.3,1);transition-delay:var(--d,0s)}
+.reveal-init .reveal.visible{opacity:1;transform:none}
+
+/* Ripple */
+.btn,.rec-card,.contact-card,.bnav-link,.nav-link,.soc-btn,.to-top{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.ripple{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:var(--ripple-c,rgba(255,255,255,.35));
+  transform:scale(0);animation:ripple .65s ease-out forwards;
+}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+/* ---------- Кнопки ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 22px;border-radius:13px;border:1px solid transparent;
+  font-weight:700;font-size:15px;line-height:1.3;letter-spacing:.3px;
+  text-align:center;white-space:normal;user-select:none;
+  transition:transform .22s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease,color .25s ease;
+}
+.btn:active{transform:scale(.965)}
+.btn-lg{padding:16px 28px;font-size:16px;border-radius:14px}
+.btn-sm{padding:11px 16px;font-size:13.5px;border-radius:11px}
+.btn-block{display:flex;width:100%}
+.btn-primary{
+  background:linear-gradient(135deg,#FF8A3D 0%,#FF5500 55%,#E64A00 100%);
+  color:#12100C;
+  box-shadow:0 6px 24px rgba(255,85,0,.35),inset 0 1px 0 rgba(255,255,255,.35);
+  --ripple-c:rgba(255,255,255,.5);
+}
+.btn-primary::before{
+  content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.65),transparent);
+  transform:skewX(-20deg);animation:shimmer 3.4s ease-in-out infinite;pointer-events:none;
+}
+@keyframes shimmer{0%,55%{left:-70%}100%{left:140%}}
+.btn-outline{
+  background:rgba(56,189,248,.06);
+  border-color:rgba(56,189,248,.55);
+  color:var(--cyan-l);
+  --ripple-c:rgba(56,189,248,.3);
+}
+.btn .ver{opacity:.75;font-weight:600;font-size:.9em}
+@media(hover:hover){
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(255,85,0,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-outline:hover{transform:translateY(-2px);background:rgba(56,189,248,.14);border-color:var(--cyan);box-shadow:0 8px 28px rgba(56,189,248,.22);color:#B9E8FF}
+}
+
+/* ---------- Шапка ---------- */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  background:rgba(13,21,30,.62);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  backdrop-filter:blur(14px) saturate(150%);
+  border-bottom:1px solid rgba(56,189,248,.12);
+  transition:background .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.site-header.scrolled{background:rgba(13,21,30,.85);border-color:rgba(56,189,248,.22);box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text)}
+.brand-logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 10px rgba(255,85,0,.4))}
+.brand-name{font-size:21px;font-weight:900;letter-spacing:4px;line-height:1.1}
+.brand-name em{font-style:normal;color:var(--orange-l)}
+.brand-sub{font-family:var(--mono);font-size:8.5px;letter-spacing:4.4px;color:var(--cyan);opacity:.85;margin-top:2px}
+.main-nav{display:flex;align-items:center;gap:6px}
+.nav-link{
+  padding:10px 14px;border-radius:11px;font-size:14.5px;font-weight:600;
+  color:var(--muted);transition:color .25s,background .25s;
+  --ripple-c:rgba(56,189,248,.25);
+}
+.nav-link::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--orange),var(--orange-l));
+  box-shadow:0 0 10px rgba(255,85,0,.8);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
+}
+.nav-link.active{color:var(--orange-l);background:rgba(255,85,0,.09)}
+.nav-link.active::after{transform:scaleX(1)}
+@media(hover:hover){
+  .nav-link:hover{color:var(--text);background:rgba(56,189,248,.09)}
+  .nav-link.active:hover{color:var(--orange-l);background:rgba(255,85,0,.13)}
+}
+.header-vk{display:none;width:42px;height:42px;border-radius:12px;align-items:center;justify-content:center;border:1px solid var(--line);background:rgba(56,189,248,.06);transition:border-color .25s,box-shadow .25s}
+.header-vk:active{transform:scale(.93)}
+
+/* ---------- Нижняя мобильная навигация ---------- */
+.bottom-nav{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;
+  background:rgba(13,21,30,.88);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+  border-top:1px solid rgba(56,189,248,.18);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  justify-content:space-around;
+}
+.bnav-link{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  flex:1;padding:7px 4px 5px;border-radius:12px;
+  color:var(--dim);font-size:10.5px;font-weight:600;letter-spacing:.3px;
+  transition:color .25s;--ripple-c:rgba(56,189,248,.25);
+}
+.bnav-link::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%) scaleX(0);
+  width:24px;height:3px;border-radius:0 0 4px 4px;
+  background:var(--orange);box-shadow:0 0 12px rgba(255,85,0,.9);
+  transition:transform .3s ease;
+}
+.bnav-link .ico{width:22px;height:22px}
+.bnav-link.active{color:var(--orange-l)}
+.bnav-link.active::before{transform:translateX(-50%) scaleX(1)}
+.bnav-link.active .ico{filter:drop-shadow(0 0 6px rgba(255,85,0,.7))}
+.bnav-link:active{transform:scale(.92)}
+
+/* ---------- Hero ---------- */
+.hero{padding:150px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--mono);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--cyan-l);padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(56,189,248,.06);margin-bottom:20px;
+}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px rgba(255,85,0,.9);animation:dotPulse 1.8s ease-in-out infinite;flex:none}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.5}}
+.hero-title{font-size:clamp(34px,4.8vw,58px);font-weight:900;line-height:1.12;letter-spacing:.5px}
+.grad-text{
+  background:linear-gradient(92deg,#FFB37A 0%,#FF5500 42%,#38BDF8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,85,0,.3));
+}
+.hero-text{color:var(--muted);font-size:16.5px;margin:18px 0 26px;max-width:560px}
+.hero-text strong{color:var(--text)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:1.5px;
+  color:var(--muted);padding:7px 13px;border-radius:9px;
+  border:1px solid rgba(56,189,248,.14);background:rgba(21,32,43,.6);
+}
+.chip .ico{width:14px;height:14px;color:var(--cyan)}
+.chip.hot{color:var(--orange-l);border-color:rgba(255,85,0,.3)}
+.chip.hot .ico{color:var(--orange-l)}
+
+/* Радар */
+.radar-zone{position:relative}
+.radar-frame{
+  position:relative;padding:18px;border-radius:22px;
+  background:rgba(21,32,43,.55);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid var(--line);
+  box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 0 60px rgba(56,189,248,.04);
+}
+.fc{position:absolute;width:22px;height:22px;border:2px solid var(--orange);opacity:.85;filter:drop-shadow(0 0 6px rgba(255,85,0,.6))}
+.fc.tl{top:-2px;left:-2px;border-right:none;border-bottom:none;border-radius:8px 0 0 0}
+.fc.tr{top:-2px;right:-2px;border-left:none;border-bottom:none;border-radius:0 8px 0 0}
+.fc.bl{bottom:-2px;left:-2px;border-right:none;border-top:none;border-radius:0 0 0 8px}
+.fc.br{bottom:-2px;right:-2px;border-left:none;border-top:none;border-radius:0 0 8px 0}
+.radar-svg{width:100%;height:auto}
+.rd-txt{font-family:var(--mono);font-size:10px;letter-spacing:2px;fill:var(--dim)}
+.radar-caption{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:12px;padding-top:12px;border-top:1px solid rgba(56,189,248,.12);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;color:var(--dim);
+}
+.radar-status{display:inline-flex;align-items:center;gap:7px;color:var(--cyan-l)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px rgba(56,189,248,.9);animation:dotPulse 1.6s ease-in-out infinite}
+.float-tag{
+  position:absolute;display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;letter-spacing:1.5px;font-weight:600;
+  padding:9px 14px;border-radius:11px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  animation:floaty 6s ease-in-out infinite alternate;
+}
+.ft-1{top:-14px;right:-8px;color:var(--cyan-l);background:rgba(21,32,43,.85);border:1px solid rgba(56,189,248,.4);box-shadow:0 8px 26px rgba(0,0,0,.4),0 0 18px rgba(56,189,248,.15)}
+.ft-2{bottom:34px;left:-14px;color:var(--orange-l);background:rgba(21,32,43,.85);border:1px solid rgba(255,85,0,.45);box-shadow:0 8px 26px rgba(0,0,0,.4),0 0 18px rgba(255,85,0,.15);animation-delay:-3s}
+@keyframes floaty{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+
+/* SVG-анимации */
+.rd-sweep{animation:spin 7s linear infinite;transform-origin:260px 260px}
+.rd-orbit{animation:spin 16s linear infinite reverse;transform-origin:260px 260px}
+.rd-ping{animation:ping 3.4s ease-out infinite;transform-origin:260px 260px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(.2);opacity:.9}70%{opacity:.3}100%{transform:scale(2.15);opacity:0}}
+.blip{animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:.35}50%{opacity:1}}
+.pulse-core{animation:corePulse 3s ease-in-out infinite}
+@keyframes corePulse{0%,100%{opacity:.7}50%{opacity:1}}
+.blink{animation:blinkA 1.6s steps(2,start) infinite}
+.blink-fast{animation:blinkA .8s steps(2,start) infinite}
+@keyframes blinkA{50%{opacity:.12}}
+.cover-scan{animation:scanMove 7s linear infinite}
+@keyframes scanMove{0%{transform:translateY(-4px)}100%{transform:translateY(454px)}}
+.ts-ring{animation:spin 22s linear infinite;transform-origin:400px 210px}
+.ts-arc{animation:spin 12s linear infinite reverse;transform-origin:400px 210px}
+.ts-sweep{animation:spin 6s linear infinite;transform-origin:400px 210px}
+.ts-rotor{animation:spin 1.1s linear infinite;transform-box:fill-box;transform-origin:center}
+.ts-rotor.rev{animation-direction:reverse}
+.ts-flow{stroke-dasharray:8 130;animation:flow 3.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-138}}
+.glitch-a{animation:glitch 7s steps(1) infinite}
+.glitch-b{animation:glitch 9s steps(1) infinite;animation-delay:-4s}
+@keyframes glitch{0%,91%{transform:translateX(0);opacity:0}92%{opacity:.6;transform:translateX(-14px)}95%{transform:translateX(10px)}98%{transform:translateX(-4px)}100%{transform:translateX(0);opacity:0}}
+
+/* ---------- Рекомендации ---------- */
+.rec-track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.rec-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+  text-align:left;padding:24px 22px;cursor:pointer;
+  transition:transform .28s cubic-bezier(.22,.9,.3,1.3),border-color .28s,box-shadow .28s;
+  --ripple-c:rgba(255,85,0,.22);
+}
+.rec-card:active{transform:scale(.965)}
+.rec-icon{
+  width:64px;height:64px;border-radius:16px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 25%,rgba(56,189,248,.16),rgba(21,32,43,.7));
+  border:1px solid rgba(56,189,248,.25);
+}
+.rec-icon svg{width:44px;height:44px;filter:drop-shadow(0 0 8px rgba(56,189,248,.35))}
+.rec-card.hot .rec-icon{background:radial-gradient(circle at 30% 25%,rgba(255,85,0,.18),rgba(21,32,43,.7));border-color:rgba(255,85,0,.35)}
+.rec-card.hot .rec-icon svg{filter:drop-shadow(0 0 8px rgba(255,85,0,.4))}
+.rec-cat{font-family:var(--mono);font-size:10px;letter-spacing:2.2px;color:var(--cyan);text-transform:uppercase}
+.rec-card.hot .rec-cat{color:var(--orange-l)}
+.rec-title{display:block;font-size:17.5px;font-weight:800;line-height:1.3;letter-spacing:.2px}
+.rec-desc{display:block;color:var(--muted);font-size:13.8px;line-height:1.55;flex:1}
+.rec-more{
+  display:inline-flex;align-items:center;gap:7px;margin-top:2px;
+  font-size:13px;font-weight:700;color:var(--orange-l);letter-spacing:.3px;
+}
+.rec-more .ico{width:15px;height:15px;transition:transform .25s}
+@media(hover:hover){
+  .rec-card:hover{transform:translateY(-7px);border-color:rgba(255,85,0,.55);box-shadow:0 18px 48px rgba(0,0,0,.5),0 0 26px rgba(255,85,0,.16)}
+  .rec-card:hover .rec-more .ico{transform:translateX(5px)}
+  .rec-card:hover .rec-icon{border-color:rgba(56,189,248,.55)}
+  .rec-card.hot:hover .rec-icon{border-color:rgba(255,85,0,.6)}
+}
+.rec-dots{display:none;justify-content:center;gap:9px;margin-top:18px}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:#223447;border:1px solid rgba(56,189,248,.25);transition:all .3s ease;padding:0}
+.rec-dot.active{background:var(--orange);border-color:var(--orange);box-shadow:0 0 10px rgba(255,85,0,.8);transform:scale(1.25)}
+
+/* ---------- Игры ---------- */
+.games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.game-card{overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s,box-shadow .3s}
+@media(hover:hover){
+  .game-card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.5);box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 34px rgba(56,189,248,.14)}
+  .game-card:hover .cover-svg{transform:scale(1.035)}
+}
+.game-cover{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#0A1118}
+.cover-svg{width:100%;height:100%;transition:transform .6s ease}
+.cover-svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.cover-svg .svg-mono{font-family:var(--mono)}
+.cover-badges{position:absolute;top:12px;left:12px;display:flex;gap:7px;z-index:2}
+.badge{
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.8px;
+  padding:5px 10px;border-radius:7px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.badge-and{color:#0F161F;background:linear-gradient(135deg,#FF8A3D,#FF5500);box-shadow:0 4px 14px rgba(255,85,0,.4)}
+.badge-pc{color:var(--cyan-l);background:rgba(13,21,30,.75);border:1px solid rgba(56,189,248,.5)}
+.badge-ver{
+  position:absolute;top:12px;right:12px;z-index:2;
+  font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--muted);
+  padding:5px 10px;border-radius:7px;background:rgba(13,21,30,.75);
+  border:1px solid rgba(56,189,248,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.game-body{display:flex;flex-direction:column;gap:14px;padding:24px;flex:1}
+.game-title-row{display:flex;align-items:center;gap:12px}
+.game-mark{width:34px;height:34px;flex:none}
+.game-name{font-size:23px;font-weight:900;letter-spacing:2px;line-height:1.15}
+.game-name span{color:var(--orange-l)}
+.game-card.sector .game-name span{color:var(--cyan-l)}
+.game-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:1px;color:var(--cyan-l);
+  padding:5px 10px;border-radius:7px;background:rgba(13,21,30,.6);
+  border:1px solid rgba(56,189,248,.22);
+}
+.game-desc{color:var(--muted);font-size:14.5px;line-height:1.65;flex:1}
+.game-desc strong{color:var(--text)}
+.game-actions{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+
+/* ---------- О студии ---------- */
+.about-intro{display:grid;grid-template-columns:1.25fr .75fr;gap:0;margin-bottom:26px;overflow:hidden}
+.about-copy{padding:30px}
+.about-copy p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.about-copy p strong{color:var(--text)}
+.about-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.stats-row{
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+  padding:30px;border-left:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(255,85,0,.06),rgba(56,189,248,.05));
+}
+.stat{padding:10px 0;border-bottom:1px dashed rgba(56,189,248,.15)}
+.stat:last-child{border-bottom:none}
+.stat-num{
+  font-size:38px;font-weight:900;line-height:1;letter-spacing:1px;
+  background:linear-gradient(120deg,#FFB37A,#FF5500);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-variant-numeric:tabular-nums;
+}
+.stat:nth-child(2) .stat-num{background:linear-gradient(120deg,#B9E8FF,#38BDF8);-webkit-background-clip:text;background-clip:text}
+.stat-label{font-family:var(--mono);font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.contacts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.contact-card{
+  display:flex;flex-direction:column;gap:10px;padding:24px;min-height:190px;
+  color:var(--text);transition:transform .28s ease,border-color .28s,box-shadow .28s;
+  --ripple-c:rgba(56,189,248,.25);
+}
+.contact-card:active{transform:scale(.97)}
+@media(hover:hover){
+  .contact-card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.55);box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 26px rgba(56,189,248,.16)}
+  .contact-card:hover .cc-arrow{transform:translate(4px,-4px);color:var(--orange-l)}
+  .support-card:hover{border-color:rgba(255,85,0,.55);box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 26px rgba(255,85,0,.16)}
+}
+.cc-icon{width:48px;height:48px}
+.cc-title{font-size:17px;font-weight:800;letter-spacing:.3px}
+.cc-sub{color:var(--muted);font-size:13.5px;flex:1}
+.cc-link{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-arrow{position:absolute;top:20px;right:20px;width:18px;height:18px;color:var(--dim);transition:transform .25s,color .25s}
+.support-card{grid-column:1/-1;flex-direction:row;align-items:center;gap:24px;border-color:rgba(255,85,0,.3);min-height:0;cursor:default}
+.support-info{display:flex;align-items:flex-start;gap:16px;flex:1}
+.support-info .cc-icon{flex:none}
+.email-line{font-family:var(--mono);font-size:13px;color:var(--orange-l);letter-spacing:.5px;margin-top:4px}
+.support-actions{display:flex;flex-direction:column;gap:10px;min-width:300px}
+
+/* ---------- Футер ---------- */
+.site-footer{border-top:1px solid rgba(56,189,248,.14);background:rgba(10,17,24,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin-top:30px}
+.footer-inner{padding:40px 0 30px}
+.footer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid rgba(56,189,248,.1)}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand .brand-logo{width:38px;height:38px}
+.footer-tagline{color:var(--dim);font-size:12.5px;font-family:var(--mono);letter-spacing:1.5px;margin-top:3px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.footer-nav a{color:var(--muted);font-size:13.5px;font-weight:600;transition:color .25s}
+.footer-nav a:hover{color:var(--orange-l)}
+.footer-social{display:flex;gap:10px}
+.soc-btn{
+  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);background:rgba(21,32,43,.7);color:var(--muted);
+  transition:transform .25s,border-color .25s,box-shadow .25s;--ripple-c:rgba(56,189,248,.3);
+}
+.soc-btn:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.5);box-shadow:0 8px 22px rgba(0,0,0,.4),0 0 16px rgba(56,189,248,.18)}
+.soc-btn:active{transform:scale(.92)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px}
+.copyright{color:var(--dim);font-size:13px}
+.to-top{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;
+  border:1px solid var(--line);background:rgba(56,189,248,.06);color:var(--cyan-l);
+  font-size:13px;font-weight:700;transition:transform .25s,border-color .25s,box-shadow .25s;
+  --ripple-c:rgba(56,189,248,.3);
+}
+.to-top:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.5);box-shadow:0 8px 22px rgba(56,189,248,.18)}
+.to-top:active{transform:scale(.94)}
+.to-top .ico{width:15px;height:15px}
+
+/* ---------- Модальные окна ---------- */
+.modal{
+  position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+  padding:24px;visibility:hidden;pointer-events:none;transition:visibility 0s linear .4s;
+}
+.modal.open{visibility:visible;pointer-events:auto;transition:visibility 0s}
+.modal-backdrop{
+  position:absolute;inset:0;background:rgba(6,10,16,.62);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;transition:opacity .32s ease;touch-action:none;
+}
+.modal.open .modal-backdrop{opacity:1}
+.modal-dialog{
+  position:relative;z-index:1;width:min(660px,100%);max-height:min(84vh,860px);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--panel-strong);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid rgba(56,189,248,.25);border-radius:20px;
+  box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 44px rgba(56,189,248,.09);
+  opacity:0;transform:translateY(26px) scale(.965);
+  transition:transform .34s cubic-bezier(.22,.9,.3,1.15),opacity .28s ease;
+}
+.modal.open .modal-dialog{opacity:1;transform:none}
+.sheet-handle{display:none;padding:12px 0 4px;flex:none;touch-action:none;cursor:grab}
+.sheet-handle::before{content:"";display:block;width:56px;height:5px;border-radius:3px;background:rgba(143,163,184,.45);margin:0 auto}
+.modal-close{
+  position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;color:var(--muted);
+  background:rgba(13,21,30,.75);border:1px solid rgba(56,189,248,.25);
+  transition:color .25s,border-color .25s,transform .3s;
+}
+.modal-close:hover{color:#fff;border-color:rgba(255,85,0,.6);transform:rotate(90deg)}
+.modal-close .ico{width:17px;height:17px}
+.modal-body{padding:30px 30px 28px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.m-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:2.5px;color:var(--orange-l);text-transform:uppercase;margin-bottom:10px;padding-right:44px}
+.m-title{font-size:24px;font-weight:900;line-height:1.25;letter-spacing:.3px;padding-right:40px;margin-bottom:12px}
+.m-badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.m-badge{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;padding:4px 9px;border-radius:6px;border:1px solid rgba(56,189,248,.35);color:var(--cyan-l)}
+.m-badge.hot{border-color:rgba(255,85,0,.45);color:var(--orange-l)}
+.m-p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.m-p strong{color:var(--text)}
+.m-list{list-style:none;display:flex;flex-direction:column;gap:11px;margin:0 0 16px}
+.m-list li{display:flex;gap:11px;font-size:14px;color:var(--muted);line-height:1.55}
+.m-list li strong{color:var(--text)}
+.m-list .ico{width:17px;height:17px;color:var(--orange-l);margin-top:3px}
+.m-tip,.m-warn{
+  display:flex;gap:11px;align-items:flex-start;font-size:13.5px;line-height:1.55;
+  padding:13px 15px;border-radius:12px;margin-bottom:18px;color:var(--muted);
+}
+.m-tip{background:rgba(255,85,0,.07);border:1px solid rgba(255,85,0,.22);border-left:3px solid var(--orange)}
+.m-warn{background:rgba(56,189,248,.06);border:1px dashed rgba(56,189,248,.35)}
+.m-tip .ico,.m-warn .ico{width:17px;height:17px;flex:none;margin-top:2px;color:var(--orange-l)}
+.m-warn .ico{color:var(--cyan-l)}
+.m-tip strong,.m-warn strong{color:var(--text)}
+.m-actions{display:flex;flex-direction:column;gap:10px}
+.map-item{display:grid;grid-template-columns:96px 1fr;gap:15px;padding:15px 0;border-bottom:1px dashed rgba(56,189,248,.15)}
+.map-item:last-of-type{border-bottom:none}
+.map-thumb{width:96px;height:64px;border-radius:10px;border:1px solid rgba(56,189,248,.25);background:#0B141F;overflow:hidden}
+.map-name{font-size:15.5px;font-weight:800;letter-spacing:.3px}
+.map-meta{font-family:var(--mono);font-size:10px;letter-spacing:1.6px;color:var(--cyan);text-transform:uppercase;margin:2px 0 6px}
+.map-desc{font-size:13.2px;color:var(--muted);line-height:1.55}
+.map-tip{font-size:12.5px;color:var(--orange-l);margin-top:6px;line-height:1.5}
+.tactic-block{margin-bottom:20px}
+.tb-head{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.tb-head .ico{width:20px;height:20px;color:var(--cyan-l)}
+.tb-head h4{font-size:16.5px;font-weight:800;letter-spacing:.3px}
+.grenade-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed rgba(56,189,248,.12);font-size:13.8px;color:var(--muted);line-height:1.55}
+.grenade-row:last-child{border-bottom:none}
+.grenade-row strong{color:var(--text)}
+.g-badge{
+  flex:none;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1px;
+  padding:5px 9px;border-radius:8px;margin-top:1px;min-width:52px;text-align:center;
+}
+.g-of{color:var(--orange-l);background:rgba(255,85,0,.12);border:1px solid rgba(255,85,0,.45)}
+.g-fb{color:var(--cyan-l);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.45)}
+.g-sm{color:#B7C7D6;background:rgba(143,163,184,.1);border:1px solid rgba(143,163,184,.4)}
+.steps{list-style:none;display:flex;flex-direction:column;gap:13px;margin-bottom:18px;counter-reset:step}
+.step{display:flex;gap:13px;align-items:flex-start}
+.step-num{
+  flex:none;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:700;color:#12100C;
+  background:linear-gradient(135deg,#FF8A3D,#FF5500);box-shadow:0 4px 12px rgba(255,85,0,.35);margin-top:1px;
+}
+.step p{font-size:14px;color:var(--muted);line-height:1.55}
+.step p strong{color:var(--text)}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:30px;z-index:200;
+  display:flex;align-items:center;gap:11px;
+  padding:14px 20px;border-radius:14px;max-width:calc(100vw - 32px);
+  background:rgba(21,32,43,.94);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,85,0,.45);
+  box-shadow:0 16px 44px rgba(0,0,0,.55),0 0 24px rgba(255,85,0,.18);
+  font-size:14px;font-weight:600;color:var(--text);
+  opacity:0;transform:translate(-50%,18px);pointer-events:none;
+  transition:opacity .35s ease,transform .35s cubic-bezier(.22,.9,.3,1.2);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast-ico{width:22px;height:22px;flex:none}
+.noscript-note{padding:12px 16px;text-align:center;background:rgba(255,85,0,.12);color:var(--orange-l);font-size:13px}
+
+/* ---------- Планшетная коррекция ---------- */
+@media(max-width:1020px){
+  .nav-link{padding:8px 10px;font-size:13px}
+  .brand-name{font-size:18px;letter-spacing:3px}
+  .brand-sub{letter-spacing:3.2px}
+  .brand-logo{width:38px;height:38px}
+  .hero-grid{gap:32px}
+  .rec-track{gap:14px}
+  .rec-card{padding:20px 17px}
+  .rec-title{font-size:16px}
+  .btn{font-size:14px;padding:13px 16px}
+  .contacts-grid{gap:14px}
+  .support-actions{min-width:260px}
+}
+
+/* ---------- МОБИЛЬНАЯ ВЕРСИЯ (<768px) ---------- */
+@media(max-width:767px){
+  html{scroll-padding-top:78px}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .container{width:calc(100% - 32px)}
+  .section{padding:52px 0}
+  :root{--header-h:64px}
+  .main-nav{display:none}
+  .header-vk{display:flex}
+  .bottom-nav{display:flex}
+  .brand-logo{width:36px;height:36px}
+  .brand-name{font-size:17px;letter-spacing:2.6px}
+  .brand-sub{font-size:7.5px;letter-spacing:3.4px}
+  .hero{padding:106px 0 40px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-text{font-size:15px}
+  .hero-actions .btn{flex:1 1 100%}
+  .radar-zone{max-width:430px;margin:0 auto;width:100%}
+  .ft-1{right:2px;top:-12px}
+  .ft-2{left:2px;bottom:26px}
+  .float-tag{font-size:10px;padding:7px 11px}
+  /* Карусель рекомендаций */
+  .rec-track{
+    display:flex;overflow-x:auto;gap:14px;
+    scroll-snap-type:x mandatory;scroll-padding-left:16px;
+    margin:0 -16px;padding:6px 16px 14px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .rec-track::-webkit-scrollbar{display:none}
+  .rec-card{flex:0 0 81%;scroll-snap-align:start;min-height:250px}
+  .rec-dots{display:flex}
+  /* Игры и контакты в одну колонку */
+  .games-grid{grid-template-columns:1fr;gap:20px}
+  .game-body{padding:20px 18px}
+  .game-name{font-size:20px}
+  .about-intro{grid-template-columns:1fr}
+  .about-copy{padding:24px 20px}
+  .stats-row{flex-direction:row;justify-content:space-between;border-left:none;border-top:1px solid var(--line);padding:20px;gap:12px}
+  .stat{border-bottom:none;padding:0;text-align:center;flex:1}
+  .stat-num{font-size:29px}
+  .stat-label{font-size:9px;letter-spacing:1px}
+  .contacts-grid{grid-template-columns:1fr;gap:14px}
+  .contact-card{min-height:0}
+  .support-card{flex-direction:column;align-items:stretch;gap:18px}
+  .support-actions{min-width:0}
+  .footer-top{flex-direction:column;gap:20px}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+  /* Bottom Sheet */
+  .modal{padding:0;align-items:flex-end}
+  .modal-dialog{
+    width:100%;max-height:88vh;border-radius:22px 22px 0 0;
+    border-left:none;border-right:none;border-bottom:none;
+    opacity:1;transform:translateY(102%);
+    transition:transform .4s cubic-bezier(.32,.72,.24,1);
+  }
+  .modal.open .modal-dialog{transform:translateY(0)}
+  .sheet-handle{display:block}
+  .modal-close{top:12px;right:12px}
+  .modal-body{padding:14px 18px calc(24px + env(safe-area-inset-bottom))}
+  .m-title{font-size:20px}
+  .map-item{grid-template-columns:84px 1fr;gap:12px}
+  .map-thumb{width:84px;height:56px}
+  .toast{bottom:calc(88px + env(safe-area-inset-bottom));font-size:13px;padding:12px 16px}
+}
+
+/* ---------- Доступность: минимум движения ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- Фоновые слои -->
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+<noscript><div class="noscript-note">Для интерактивных функций сайта (модальные окна, карусель, анимации) включите JavaScript.</div></noscript>
+
+<!-- ================= ШАПКА ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="Krelvix — на главную">
+      <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgHex" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FF8A3D"/>
+            <stop offset=".55" stop-color="#FF5500"/>
+            <stop offset="1" stop-color="#C93E00"/>
+          </linearGradient>
+          <filter id="lgGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z" fill="none" stroke="#38BDF8" stroke-opacity=".35" stroke-width="1.5"/>
+        <path d="M24 7 38.5 15.5v17L24 41 9.5 32.5v-17Z" fill="url(#lgHex)" filter="url(#lgGlow)"/>
+        <path d="M18.5 15.5v17M30.5 15.5 19 24.5l11.5 8.5" fill="none" stroke="#0D151E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>
+        <span class="brand-name">KREL<em>VIX</em></span>
+        <span class="brand-sub" style="display:block">INTERACTIVE STUDIO</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="nav-link" href="#home" data-section="home">Главная</a>
+      <a class="nav-link" href="#recommendations" data-section="recommendations">Рекомендации</a>
+      <a class="nav-link" href="#games" data-section="games">Наши игры</a>
+      <a class="nav-link" href="#about" data-section="about">О студии и контакты</a>
+    </nav>
+    <a class="header-vk" href="https://vk.ru/krelvixinteractivestudio" target="_blank" rel="noopener noreferrer" aria-label="Сообщество ВКонтакте">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <defs>
+          <linearGradient id="hvVk" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#33A1FF"/><stop offset="1" stop-color="#0066F5"/>
+          </linearGradient>
+        </defs>
+        <rect width="24" height="24" rx="6.5" fill="url(#hvVk)"/>
+        <text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Arial,sans-serif">VK</text>
+      </svg>
+    </a>
+  </div>
+</header>
+
+<!-- Нижняя мобильная навигация -->
+<nav class="bottom-nav" aria-label="Мобильная навигация">
+  <a class="bnav-link" href="#home" data-section="home">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h4.5v-5h4v5h4.5V9.5"/></svg>
+    <span>Главная</span>
+  </a>
+  <a class="bnav-link" href="#recommendations" data-section="recommendations">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2.2 5-4.8 2 2.2-5z"/></svg>
+    <span>Гайды</span>
+  </a>
+  <a class="bnav-link" href="#games" data-section="games">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v.8a3.7 3.7 0 0 1-6.6 2.3L14 14.5h-4l-1.4 1.6A3.7 3.7 0 0 1 2 13.8V13a5 5 0 0 1 5-5Z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="16" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13" r=".9" fill="currentColor" stroke="none"/></svg>
+    <span>Игры</span>
+  </a>
+  <a class="bnav-link" href="#about" data-section="about">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4Z"/><path d="M9.5 8v8M15 8l-5 4 5 4"/></svg>
+    <span>Студия</span>
+  </a>
+</nav>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="hero-badge reveal"><span class="pulse-dot"></span>Официальный сайт Krelvix Interactive Studio</span>
+      <h1 class="hero-title reveal" style="--d:.08s">Добро пожаловать во вселенную <span class="grad-text">Krelvix</span></h1>
+      <p class="hero-text reveal" style="--d:.16s">Мы — независимая инди-студия, создающая <strong>тактические 3D-шутеры</strong> и <strong>киберпанк-экшены</strong>. Скачивайте игры на Android, запускайте онлайн-версии на ПК, изучайте гайды по аренам и присоединяйтесь к сообществу.</p>
+      <div class="hero-actions reveal" style="--d:.24s">
+        <a class="btn btn-primary btn-lg" href="#games">
+          Перейти к играм
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline btn-lg" href="https://vk.ru/krelvixinteractivestudio" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#0077FF"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Arial,sans-serif">VK</text></svg>
+          Сообщество ВК
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px;opacity:.7"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M14 3h7v7"/><path d="M21 3 11 13"/></svg>
+        </a>
+      </div>
+      <div class="hero-chips reveal" style="--d:.32s">
+        <span class="chip hot"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>ANDROID + ПК</span>
+        <span class="chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg>ОНЛАЙН-ВЕРСИИ</span>
+        <span class="chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>БЕСПЛАТНО</span>
+      </div>
+    </div>
+
+    <div class="radar-zone reveal" style="--d:.2s">
+      <div class="radar-frame">
+        <span class="fc tl" aria-hidden="true"></span><span class="fc tr" aria-hidden="true"></span>
+        <span class="fc bl" aria-hidden="true"></span><span class="fc br" aria-hidden="true"></span>
+        <svg class="radar-svg" viewBox="0 0 520 520" role="img" aria-label="Анимированный тактический радар студии Krelvix">
+          <defs>
+            <linearGradient id="rdSweep" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#38BDF8" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="rdCore" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#FFB37A"/><stop offset="1" stop-color="#FF5500"/>
+            </radialGradient>
+            <filter id="rdGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="260" cy="260" r="232" fill="none" stroke="#38BDF8" stroke-opacity=".4" stroke-width="2" stroke-dasharray="2 18.24"/>
+          <circle cx="260" cy="260" r="220" fill="rgba(56,189,248,.03)" stroke="#38BDF8" stroke-opacity=".35" stroke-width="1.5"/>
+          <circle cx="260" cy="260" r="160" fill="none" stroke="#38BDF8" stroke-opacity=".18"/>
+          <circle cx="260" cy="260" r="100" fill="none" stroke="#38BDF8" stroke-opacity=".22"/>
+          <circle cx="260" cy="260" r="45" fill="none" stroke="#38BDF8" stroke-opacity=".28"/>
+          <path d="M40 260H480M260 40V480" stroke="#38BDF8" stroke-opacity=".14"/>
+          <path d="M104 104 416 416M416 104 104 416" stroke="#38BDF8" stroke-opacity=".07"/>
+          <g class="rd-sweep">
+            <path d="M260 260 260 40A220 220 0 0 1 401.4 91.5Z" fill="url(#rdSweep)"/>
+            <path d="M260 260 260 40" stroke="#7DD7FC" stroke-width="2" stroke-opacity=".9" filter="url(#rdGlow)"/>
+          </g>
+          <circle class="rd-ping" cx="260" cy="260" r="90" fill="none" stroke="#FF5500" stroke-width="1.5"/>
+          <g class="rd-orbit">
+            <circle cx="260" cy="80" r="4" fill="#7DD7FC" filter="url(#rdGlow)"/>
+            <circle cx="260" cy="80" r="9" fill="none" stroke="#38BDF8" stroke-opacity=".5"/>
+          </g>
+          <g class="blip" style="animation-delay:.2s">
+            <circle cx="332" cy="178" r="5" fill="#FF5500" filter="url(#rdGlow)"/>
+            <circle cx="332" cy="178" r="11" fill="none" stroke="#FF5500" stroke-opacity=".45"/>
+          </g>
+          <g class="blip" style="animation-delay:1.1s">
+            <circle cx="172" cy="304" r="4" fill="#38BDF8" filter="url(#rdGlow)"/>
+            <circle cx="172" cy="304" r="9" fill="none" stroke="#38BDF8" stroke-opacity=".45"/>
+          </g>
+          <g class="blip" style="animation-delay:1.8s"><circle cx="302" cy="352" r="3.5" fill="#38BDF8" filter="url(#rdGlow)"/></g>
+          <g class="blip" style="animation-delay:.7s"><circle cx="196" cy="152" r="3" fill="#FF8A3D" filter="url(#rdGlow)"/></g>
+          <path d="M260 236l21 12v24l-21 12-21-12v-24Z" fill="rgba(255,85,0,.14)" stroke="#FF5500" stroke-width="2" filter="url(#rdGlow)"/>
+          <circle class="pulse-core" cx="260" cy="260" r="5" fill="url(#rdCore)" filter="url(#rdGlow)"/>
+          <text class="rd-txt" x="260" y="18" text-anchor="middle">000</text>
+          <text class="rd-txt" x="503" y="264" text-anchor="middle">090</text>
+          <text class="rd-txt" x="260" y="512" text-anchor="middle">180</text>
+          <text class="rd-txt" x="17" y="264" text-anchor="middle">270</text>
+        </svg>
+        <div class="radar-caption">
+          <span>ТАКТИЧЕСКИЙ РАДАР // KRL-SAT 07</span>
+          <span class="radar-status"><span class="status-dot"></span>СИГНАЛ СТАБИЛЕН</span>
+        </div>
+      </div>
+      <span class="float-tag ft-1"><span class="status-dot"></span>OP-01 • В СЕТИ</span>
+      <span class="float-tag ft-2"><span class="pulse-dot"></span>11 АРЕН • ОНЛАЙН</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= РЕКОМЕНДАЦИИ ================= -->
+<section class="section" id="recommendations">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="overline">Тактический терминал // 04 модуля</span>
+      <h2 class="section-title">Рекомендации <span class="accent">и гайды</span></h2>
+      <p class="section-sub">Официальные обзоры, подборки карт и тактические советы от команды студии. Нажмите на карточку, чтобы открыть подробности.</p>
+    </div>
+
+    <div class="rec-track" id="recTrack">
+      <!-- Карточка 1 -->
+      <button type="button" class="rec-card glass hot reveal" data-modal-open="rec-arena" style="--d:.05s">
+        <span class="rec-icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="19" y="7" width="26" height="50" rx="5" stroke="#7DD7FC" stroke-width="2.5"/>
+            <path d="M28 52h8" stroke="#7DD7FC" stroke-width="2.5"/>
+            <circle cx="32" cy="30" r="8" stroke="#FF8A3D" stroke-width="2.5"/>
+            <path d="M32 18v6M32 36v6M20 30h6M38 30h6" stroke="#FF8A3D" stroke-width="2.5"/>
+            <circle cx="32" cy="30" r="2" fill="#FF5500" stroke="none"/>
+            <path d="M48 12c3 2 5 5 5 9M48 6c5 3 8 8 8 15" stroke="#FF8A3D" stroke-width="2.2" opacity=".7"/>
+          </svg>
+        </span>
+        <span class="rec-cat">Android • Хит</span>
+        <span class="rec-title">Хит на Android: Tactical Arena</span>
+        <span class="rec-desc">Сенсорное управление, редактор HUD и полноценный тактический FPS, который помещается в кармане.</span>
+        <span class="rec-more">Открыть обзор <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+      </button>
+
+      <!-- Карточка 2 -->
+      <button type="button" class="rec-card glass reveal" data-modal-open="rec-sector" style="--d:.12s">
+        <span class="rec-icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="12" width="46" height="32" rx="4" stroke="#7DD7FC" stroke-width="2.5"/>
+            <path d="M26 52h12M32 44v8" stroke="#7DD7FC" stroke-width="2.5"/>
+            <path d="M35 17l-9 13h7l-5 12 12-15h-7l6-10Z" fill="#FF5500" stroke="#FF8A3D" stroke-width="1.5"/>
+            <path d="M14 18h6M14 23h4" stroke="#38BDF8" stroke-width="2" opacity=".6"/>
+          </svg>
+        </span>
+        <span class="rec-cat">ПК • Новинка</span>
+        <span class="rec-title">Новинка для ПК: Tactical Sector</span>
+        <span class="rec-desc">Киберпанк-roguelite: оборонительный дрон OP-01 против захваченного сервера «Ядро-07».</span>
+        <span class="rec-more">Открыть обзор <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+      </button>
+
+      <!-- Карточка 3 -->
+      <button type="button" class="rec-card glass reveal" data-modal-open="rec-maps" style="--d:.19s">
+        <span class="rec-icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 18l14-6 16 6 14-6v34l-14 6-16-6-14 6Z" stroke="#7DD7FC" stroke-width="2.5" fill="rgba(56,189,248,.06)"/>
+            <path d="M24 12v34M40 18v34" stroke="#7DD7FC" stroke-width="2" opacity=".5"/>
+            <path d="M15 42c6-9 10 1 16-7s9-2 13-9" stroke="#FF8A3D" stroke-width="2.2" stroke-dasharray="4 4"/>
+            <path d="M46 20c-4.4 0-8 3.4-8 7.6 0 5.6 8 12.4 8 12.4s8-6.8 8-12.4c0-4.2-3.6-7.6-8-7.6Z" fill="#FF5500" stroke="#FF8A3D" stroke-width="1.5"/>
+            <circle cx="46" cy="27.5" r="2.6" fill="#0D151E" stroke="none"/>
+          </svg>
+        </span>
+        <span class="rec-cat">Гайд • Карты</span>
+        <span class="rec-title">Подборка лучших 3D-арен</span>
+        <span class="rec-desc">Цитадель Альфа, Неоновый Док, Станция Орбита и Кратер Вулкана — что играть и как побеждать.</span>
+        <span class="rec-more">Читать гид <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+      </button>
+
+      <!-- Карточка 4 -->
+      <button type="button" class="rec-card glass reveal" data-modal-open="rec-tactics" style="--d:.26s">
+        <span class="rec-icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M32 12 6 25l26 13 26-13Z" stroke="#7DD7FC" stroke-width="2.5" fill="rgba(56,189,248,.06)"/>
+            <path d="M18 32v10c0 4.5 28 4.5 28 0V32" stroke="#7DD7FC" stroke-width="2.5"/>
+            <path d="M58 25v13" stroke="#FF8A3D" stroke-width="2.5"/>
+            <circle cx="58" cy="42" r="3.5" fill="#FF5500" stroke="#FF8A3D" stroke-width="1.5"/>
+            <path d="M26 25l6-3 6 3-6 3Z" fill="#FF8A3D" stroke="none" opacity=".9"/>
+          </svg>
+        </span>
+        <span class="rec-cat">Обучение • База</span>
+        <span class="rec-title">Тактика и советы новичкам</span>
+        <span class="rec-desc">Раундовая экономика, гранаты ОФ-1 / ФБ-2 / СМ-3 и идеальная настройка прицела.</span>
+        <span class="rec-more">Изучить тактику <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+      </button>
+    </div>
+    <div class="rec-dots" id="recDots" role="tablist" aria-label="Навигация по карточкам рекомендаций"></div>
+  </div>
+</section>
+
+<!-- ================= НАШИ ИГРЫ ================= -->
+<section class="section" id="games">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="overline">Каталог // Активные проекты</span>
+      <h2 class="section-title">Наши <span class="accent">игры</span></h2>
+      <p class="section-sub">Актуальные версии игр Krelvix: скачивайте APK на Android, запускайте онлайн-версии прямо в браузере и следите за обновлениями.</p>
+    </div>
+
+    <div class="games-grid">
+      <!-- ===== TACTICAL ARENA ===== -->
+      <article class="game-card glass reveal">
+        <div class="game-cover">
+          <svg class="cover-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Обложка Tactical Arena — кибер-тактическая арена с неоновой сеткой и прицелом">
+            <defs>
+              <linearGradient id="taBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0E1B29"/><stop offset=".55" stop-color="#0B1420"/><stop offset="1" stop-color="#081018"/>
+              </linearGradient>
+              <radialGradient id="taHex" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#FFB37A"/><stop offset=".5" stop-color="#FF5500"/><stop offset="1" stop-color="#FF5500" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="taTitle" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F2FAFF"/><stop offset="1" stop-color="#7DD7FC"/>
+              </linearGradient>
+              <linearGradient id="taTitleOr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFC59E"/><stop offset="1" stop-color="#FF5500"/>
+              </linearGradient>
+              <radialGradient id="taVign" cx=".5" cy=".42" r=".75">
+                <stop offset=".55" stop-color="#050A10" stop-opacity="0"/><stop offset="1" stop-color="#050A10" stop-opacity=".6"/>
+              </radialGradient>
+              <filter id="taGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="taSoft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+              <pattern id="taScan" width="4" height="4" patternUnits="userSpaceOnUse">
+                <rect width="4" height="1" fill="rgba(255,255,255,.025)"/>
+              </pattern>
+              <clipPath id="taClip"><rect x="0" y="272" width="800" height="178"/></clipPath>
+            </defs>
+            <rect width="800" height="450" fill="url(#taBg)"/>
+            <g fill="#7DD7FC" opacity=".5">
+              <circle cx="120" cy="60" r="1.2"/><circle cx="210" cy="90" r="1"/><circle cx="320" cy="50" r="1.3"/>
+              <circle cx="560" cy="70" r="1.1"/><circle cx="660" cy="100" r="1.4"/><circle cx="730" cy="50" r="1"/>
+              <circle cx="90" cy="120" r="1"/><circle cx="480" cy="90" r="1"/>
+            </g>
+            <ellipse cx="400" cy="272" rx="340" ry="56" fill="rgba(56,189,248,.12)" filter="url(#taSoft)"/>
+            <!-- Дальние силуэты -->
+            <g fill="#0B1622" opacity=".9">
+              <rect x="250" y="236" width="40" height="36"/><rect x="310" y="226" width="34" height="46"/>
+              <rect x="470" y="232" width="36" height="40"/><rect x="516" y="242" width="30" height="30"/>
+            </g>
+            <!-- Ядро-гексагон -->
+            <path d="M400 118l80 46v92l-80 46-80-46v-92Z" fill="url(#taHex)" opacity=".3"/>
+            <path class="pulse-core" d="M400 118l80 46v92l-80 46-80-46v-92Z" fill="none" stroke="#FF5500" stroke-width="2" filter="url(#taGlow)"/>
+            <path d="M400 152l50 29v58l-50 29-50-29v-58Z" fill="none" stroke="#FF8A3D" stroke-opacity=".35"/>
+            <!-- Перспективная сетка -->
+            <g clip-path="url(#taClip)" stroke="#38BDF8" stroke-opacity=".22">
+              <path d="M400 272 -320 460M400 272 -120 460M400 272 60 460M400 272 220 460M400 272 400 460M400 272 580 460M400 272 740 460M400 272 920 460M400 272 1120 460"/>
+              <path d="M0 288H800M0 306H800M0 330H800M0 360H800M0 398H800M0 444H800"/>
+            </g>
+            <path d="M0 272H800" stroke="#38BDF8" stroke-opacity=".5"/>
+            <!-- Левые сооружения -->
+            <g fill="#0A141F" stroke="rgba(56,189,248,.45)">
+              <path d="M56 272V150l40-14v136Z"/>
+              <path d="M110 272v-92l42-10v102Z"/>
+              <path d="M164 272v-56h54v56Z"/>
+              <rect x="168" y="208" width="8" height="8"/><rect x="186" y="208" width="8" height="8"/><rect x="204" y="208" width="8" height="8"/>
+            </g>
+            <path d="M76 136V112" stroke="rgba(56,189,248,.6)"/>
+            <circle class="blink" cx="76" cy="108" r="3" fill="#FF5500" filter="url(#taGlow)"/>
+            <g fill="#38BDF8" opacity=".85">
+              <rect x="66" y="168" width="6" height="9"/><rect x="80" y="190" width="6" height="9"/><rect x="66" y="214" width="6" height="9"/>
+              <rect x="176" y="228" width="7" height="8"/><rect x="196" y="228" width="7" height="8"/>
+            </g>
+            <g fill="#FF8A3D" opacity=".9"><rect x="120" y="196" width="6" height="9"/><rect x="134" y="222" width="6" height="9"/></g>
+            <!-- Правые сооружения -->
+            <g fill="#0A141F" stroke="rgba(56,189,248,.45)">
+              <path d="M636 272V158l48-12v126Z"/>
+              <path d="M694 272v-84l46-8v92Z"/>
+              <path d="M580 272v-50h48v50Z"/>
+            </g>
+            <path d="M660 146V120" stroke="rgba(56,189,248,.6)"/>
+            <circle class="blink" style="animation-delay:.8s" cx="660" cy="116" r="3" fill="#FF5500" filter="url(#taGlow)"/>
+            <g fill="#38BDF8" opacity=".85"><rect x="648" y="176" width="6" height="9"/><rect x="704" y="206" width="6" height="9"/><rect x="590" y="232" width="7" height="8"/></g>
+            <g fill="#FF8A3D" opacity=".9"><rect x="664" y="200" width="6" height="9"/><rect x="718" y="230" width="6" height="9"/></g>
+            <!-- Точки закладки -->
+            <rect x="288" y="246" width="24" height="24" rx="6" fill="rgba(255,85,0,.15)" stroke="#FF5500" filter="url(#taGlow)"/>
+            <text x="300" y="263" text-anchor="middle" font-size="14" font-weight="800" fill="#FF8A3D">A</text>
+            <rect x="492" y="240" width="24" height="24" rx="6" fill="rgba(56,189,248,.12)" stroke="#38BDF8" filter="url(#taGlow)"/>
+            <text x="504" y="257" text-anchor="middle" font-size="14" font-weight="800" fill="#7DD7FC">B</text>
+            <!-- Заряд -->
+            <text x="467" y="252" text-anchor="middle" font-size="7" letter-spacing="1" fill="#FF8A3D" class="svg-mono">ЗАРЯД</text>
+            <rect x="452" y="258" width="30" height="16" rx="3" fill="#15202B" stroke="#FF8A3D"/>
+            <path d="M458 262h8M458 266h8" stroke="rgba(56,189,248,.6)"/>
+            <circle class="blink-fast" cx="476" cy="262" r="2.5" fill="#FF5500"/>
+            <!-- Ящики -->
+            <path d="M64 434v-52l64-8v52Z" fill="#101E2C" stroke="rgba(56,189,248,.4)"/>
+            <path d="M64 396l64-8" stroke="#FF5500" stroke-width="3" opacity=".7"/>
+            <path d="M688 436v-44l52-6v44Z" fill="#101E2C" stroke="rgba(56,189,248,.4)"/>
+            <path d="M688 402l52-6" stroke="#FF5500" stroke-width="3" opacity=".7"/>
+            <!-- Прицел -->
+            <g class="pulse-core" filter="url(#taGlow)">
+              <circle cx="400" cy="190" r="26" fill="none" stroke="#7DD7FC" stroke-width="1.5"/>
+              <path d="M400 158v12M400 210v12M368 190h12M420 190h12" stroke="#7DD7FC" stroke-width="1.5"/>
+              <circle cx="400" cy="190" r="2.5" fill="#FF5500"/>
+            </g>
+            <!-- HUD -->
+            <g stroke="#38BDF8" stroke-width="2" stroke-opacity=".8" fill="none">
+              <path d="M24 44V24h20M756 24h20v20M24 406v20h20M756 426h20v-20"/>
+            </g>
+            <text x="56" y="40" font-size="11" letter-spacing="2" fill="#9FB6CC" class="svg-mono">ARENA-11 // ЦИТАДЕЛЬ АЛЬФА</text>
+            <circle class="blink" cx="690" cy="36" r="4" fill="#FF5500"/>
+            <text x="702" y="40" font-size="11" letter-spacing="2" fill="#FF8A3D" class="svg-mono">REC</text>
+            <text x="56" y="398" font-size="10" fill="#9FB6CC" class="svg-mono">HP</text>
+            <rect x="80" y="390" width="120" height="8" rx="2" fill="#0A141F" stroke="rgba(56,189,248,.3)"/>
+            <rect x="80" y="390" width="92" height="8" rx="2" fill="#38BDF8" opacity=".85"/>
+            <text x="56" y="418" font-size="10" fill="#9FB6CC" class="svg-mono">AR</text>
+            <rect x="80" y="410" width="120" height="8" rx="2" fill="#0A141F" stroke="rgba(56,189,248,.3)"/>
+            <rect x="80" y="410" width="60" height="8" rx="2" fill="#FF5500" opacity=".85"/>
+            <text x="744" y="404" text-anchor="end" font-size="20" font-weight="800" fill="#EAF6FF" class="svg-mono">24 / 90</text>
+            <text x="744" y="420" text-anchor="end" font-size="9" letter-spacing="1" fill="#7C93A8" class="svg-mono">КАЛИБР 5.56 TACT</text>
+            <!-- Заголовок -->
+            <text x="400" y="322" text-anchor="middle" font-size="52" font-weight="900" letter-spacing="10" fill="url(#taTitle)">TACTICAL</text>
+            <text x="400" y="374" text-anchor="middle" font-size="54" font-weight="900" letter-spacing="18" fill="url(#taTitleOr)" filter="url(#taGlow)">ARENA</text>
+            <text x="400" y="398" text-anchor="middle" font-size="11" letter-spacing="4" fill="#9FB6CC" class="svg-mono">3D FPS • 11 АРЕН • 260 СКИНОВ</text>
+            <rect class="cover-scan" x="0" y="0" width="800" height="3" fill="rgba(56,189,248,.1)"/>
+            <rect width="800" height="450" fill="url(#taScan)"/>
+            <rect width="800" height="450" fill="url(#taVign)"/>
+          </svg>
+          <div class="cover-badges"><span class="badge badge-and">ANDROID</span><span class="badge badge-pc">PC • ONLINE</span></div>
+          <span class="badge-ver">v0.1.3</span>
+        </div>
+        <div class="game-body">
+          <div class="game-title-row">
+            <svg class="game-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 4 41 14v20L24 44 7 34V14Z" fill="rgba(255,85,0,.12)" stroke="#FF5500" stroke-width="2.5"/>
+              <path d="M18.5 15.5v17M30 15.5l-11 9 11 8.5" stroke="#FF8A3D" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="game-name">TACTICAL <span>ARENA</span></h3>
+          </div>
+          <div class="game-tags">
+            <span class="tag">3D FPS</span><span class="tag">Тактический шутер</span><span class="tag">11 карт</span><span class="tag">260 скинов</span><span class="tag">55 достижений</span>
+          </div>
+          <p class="game-desc">Динамичный <strong>3D-шутер от первого лица</strong> с классической механикой закладки и обезвреживания заряда до 8 побед, раундовой экономикой, 11 уникальными 3D-аренами («Цитадель Альфа», «Неоновый Док», «Станция Орбита» и др.), 260 процедурными скинами, 55 достижениями и умными ботами.</p>
+          <div class="game-actions">
+            <button type="button" class="btn btn-primary btn-block" data-modal-open="apk">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Скачать APK (Android)
+            </button>
+            <a class="btn btn-outline btn-block" href="https://gamejolt.com/games/tactical_arena_android/1129056" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5Z"/></svg>
+              Играть онлайн на Android (v0.1.0)
+            </a>
+            <a class="btn btn-outline btn-block" href="https://gamejolt.com/games/tactical_arena/1127449" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5Z"/></svg>
+              Играть онлайн на ПК (v0.1.3)
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== TACTICAL SECTOR ===== -->
+      <article class="game-card glass sector reveal" style="--d:.12s">
+        <div class="game-cover">
+          <svg class="cover-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Обложка Tactical Sector — неоновый дрон OP-01 над схемами сервера Ядро-07">
+            <defs>
+              <linearGradient id="tsBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0D151E"/><stop offset=".5" stop-color="#0F1B2E"/><stop offset="1" stop-color="#0A1322"/>
+              </linearGradient>
+              <radialGradient id="tsCore" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#FFD9B8"/><stop offset=".45" stop-color="#FF7A2F"/><stop offset="1" stop-color="#C93E00"/>
+              </radialGradient>
+              <linearGradient id="tsBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2A3B4E"/><stop offset="1" stop-color="#15202B"/>
+              </linearGradient>
+              <linearGradient id="tsTitle" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F2FAFF"/><stop offset="1" stop-color="#7DD7FC"/>
+              </linearGradient>
+              <linearGradient id="tsTitleOr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFC59E"/><stop offset="1" stop-color="#FF5500"/>
+              </linearGradient>
+              <linearGradient id="tsSweepG" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#38BDF8" stop-opacity=".4"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="tsVign" cx=".5" cy=".45" r=".75">
+                <stop offset=".55" stop-color="#050A10" stop-opacity="0"/><stop offset="1" stop-color="#050A10" stop-opacity=".6"/>
+              </radialGradient>
+              <filter id="tsGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="3.5" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <pattern id="tsGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0v40" fill="none" stroke="rgba(56,189,248,.07)"/>
+              </pattern>
+              <pattern id="tsScan" width="4" height="4" patternUnits="userSpaceOnUse">
+                <rect width="4" height="1" fill="rgba(255,255,255,.025)"/>
+              </pattern>
+            </defs>
+            <rect width="800" height="450" fill="url(#tsBg)"/>
+            <rect width="800" height="450" fill="url(#tsGrid)"/>
+            <path d="M400 0V450M0 225H800" stroke="rgba(56,189,248,.06)"/>
+            <g stroke="rgba(56,189,248,.08)" stroke-dasharray="3 9">
+              <path d="M90 0V450M150 0V450M650 0V450M710 0V450"/>
+            </g>
+            <!-- Квадрат взлома -->
+            <rect x="400" y="225" width="400" height="225" fill="rgba(255,85,0,.04)" stroke="rgba(255,85,0,.25)" stroke-dasharray="6 6"/>
+            <!-- Печатные платы -->
+            <g fill="none" stroke="#38BDF8" stroke-opacity=".5" stroke-width="1.5">
+              <path d="M0 90H120l40 40h80"/>
+              <path d="M0 330h90l40-40h80"/>
+              <path d="M800 110H680l-40 40h-80"/>
+              <path d="M800 340H700l-40-40h-75"/>
+              <path d="M400 0v60l-40 40v50"/>
+              <path d="M400 450v-50l40-40v-40"/>
+            </g>
+            <g fill="#0D151E" stroke="#38BDF8" stroke-width="1.5">
+              <circle cx="240" cy="130" r="4"/><circle cx="210" cy="290" r="4"/><circle cx="560" cy="150" r="4"/>
+              <circle cx="585" cy="300" r="4"/><circle cx="360" cy="150" r="4"/><circle cx="440" cy="320" r="4"/>
+            </g>
+            <g fill="#7DD7FC"><circle cx="240" cy="130" r="1.5"/><circle cx="560" cy="150" r="1.5"/><circle cx="360" cy="150" r="1.5"/><circle cx="440" cy="320" r="1.5"/></g>
+            <path class="ts-flow" d="M0 90H120l40 40h80" fill="none" stroke="#7DD7FC" stroke-width="2"/>
+            <path class="ts-flow" style="animation-delay:-1.7s" d="M800 340H700l-40-40h-75" fill="none" stroke="#7DD7FC" stroke-width="2"/>
+            <!-- Метки секторов -->
+            <text x="60" y="64" font-size="11" letter-spacing="3" fill="#5F7A94" class="svg-mono">S-01</text>
+            <text x="740" y="64" text-anchor="end" font-size="11" letter-spacing="3" fill="#5F7A94" class="svg-mono">S-02</text>
+            <text x="60" y="396" font-size="11" letter-spacing="3" fill="#5F7A94" class="svg-mono">S-03</text>
+            <text x="740" y="250" text-anchor="end" font-size="11" letter-spacing="3" fill="#FF8A3D" class="svg-mono">S-04 // ВЗЛОМ</text>
+            <!-- Прицельные кольца -->
+            <circle cx="400" cy="210" r="120" fill="none" stroke="rgba(56,189,248,.25)"/>
+            <circle class="ts-ring" cx="400" cy="210" r="132" fill="none" stroke="rgba(56,189,248,.4)" stroke-dasharray="30 14"/>
+            <circle cx="400" cy="210" r="144" fill="none" stroke="rgba(56,189,248,.3)" stroke-dasharray="2 10"/>
+            <path class="ts-arc" d="M512.8 251A120 120 0 0 1 441 322.8" fill="none" stroke="#FF5500" stroke-width="3" filter="url(#tsGlow)"/>
+            <g class="ts-sweep"><path d="M400 210 400 60A150 150 0 0 1 451.3 69Z" fill="url(#tsSweepG)"/></g>
+            <!-- Дрон OP-01 -->
+            <g stroke="#223447" stroke-width="9" stroke-linecap="round">
+              <path d="M374 172 330 140M426 172 470 140M374 248 330 280M426 248 470 280"/>
+            </g>
+            <g fill="rgba(56,189,248,.05)" stroke="#38BDF8" stroke-width="2" filter="url(#tsGlow)">
+              <circle cx="330" cy="140" r="28"/><circle cx="470" cy="140" r="28"/><circle cx="330" cy="280" r="28"/><circle cx="470" cy="280" r="28"/>
+            </g>
+            <g class="ts-rotor"><path d="M330 118v44M308 140h44" stroke="rgba(125,215,252,.65)" stroke-width="3" stroke-linecap="round"/></g>
+            <g class="ts-rotor rev" style="animation-delay:-.3s"><path d="M470 118v44M448 140h44" stroke="rgba(125,215,252,.65)" stroke-width="3" stroke-linecap="round"/></g>
+            <g class="ts-rotor rev" style="animation-delay:-.6s"><path d="M330 258v44M308 280h44" stroke="rgba(125,215,252,.65)" stroke-width="3" stroke-linecap="round"/></g>
+            <g class="ts-rotor" style="animation-delay:-.9s"><path d="M470 258v44M448 280h44" stroke="rgba(125,215,252,.65)" stroke-width="3" stroke-linecap="round"/></g>
+            <g fill="#15202B" stroke="#38BDF8" stroke-width="1.5">
+              <circle cx="330" cy="140" r="5"/><circle cx="470" cy="140" r="5"/><circle cx="330" cy="280" r="5"/><circle cx="470" cy="280" r="5"/>
+            </g>
+            <path d="M452 210l-26 45h-52l-26-45 26-45h52Z" fill="url(#tsBody)" stroke="#38BDF8" stroke-width="1.5" filter="url(#tsGlow)"/>
+            <path d="M436 210l-18 31h-36l-18-31 18-31h36Z" fill="none" stroke="rgba(56,189,248,.3)"/>
+            <rect x="386" y="182" width="9" height="3" fill="#38BDF8" opacity=".5"/>
+            <rect x="405" y="182" width="9" height="3" fill="#38BDF8" opacity=".5"/>
+            <circle class="blink" cx="374" cy="210" r="2.5" fill="#FF8A3D"/>
+            <circle class="blink" style="animation-delay:.8s" cx="426" cy="210" r="2.5" fill="#FF8A3D"/>
+            <circle cx="400" cy="210" r="21" fill="none" stroke="#FF5500" stroke-opacity=".6"/>
+            <circle class="pulse-core" cx="400" cy="210" r="16" fill="url(#tsCore)" filter="url(#tsGlow)"/>
+            <circle cx="400" cy="210" r="5" fill="#FFF3E6"/>
+            <text x="400" y="332" text-anchor="middle" font-size="12" letter-spacing="6" fill="#9FB6CC" class="svg-mono">DRONE // OP-01</text>
+            <!-- HUD -->
+            <g stroke="#38BDF8" stroke-width="2" stroke-opacity=".8" fill="none">
+              <path d="M24 44V24h20M756 24h20v20M24 406v20h20M756 426h20v-20"/>
+            </g>
+            <text x="56" y="40" font-size="11" letter-spacing="2" fill="#9FB6CC" class="svg-mono">СЕРВЕР: ЯДРО-07 // ДОСТУП ЗАКРЫТ</text>
+            <g class="blink">
+              <path d="M648 26l9 16h-18Z" fill="rgba(255,85,0,.15)" stroke="#FF5500" stroke-width="1.5"/>
+              <path d="M648 32v5" stroke="#FF5500" stroke-width="1.5"/><circle cx="648" cy="40" r="1" fill="#FF5500"/>
+            </g>
+            <text x="744" y="40" text-anchor="end" font-size="11" letter-spacing="2" fill="#FF8A3D" class="svg-mono">УГРОЗА: ВЫСОКАЯ</text>
+            <!-- Заголовок -->
+            <text x="400" y="398" text-anchor="middle" font-size="42" font-weight="900" letter-spacing="8"><tspan fill="url(#tsTitle)">TACTICAL</tspan><tspan dx="14" fill="url(#tsTitleOr)" filter="url(#tsGlow)">SECTOR</tspan></text>
+            <text x="400" y="424" text-anchor="middle" font-size="10" letter-spacing="3" fill="#9FB6CC" class="svg-mono">КИБЕРПАНК-ROGUELITE • ПРОЦЕДУРНАЯ ГЕНЕРАЦИЯ</text>
+            <rect class="glitch-a" x="0" y="120" width="800" height="2" fill="rgba(255,85,0,.14)"/>
+            <rect class="glitch-b" x="0" y="310" width="800" height="2" fill="rgba(56,189,248,.12)"/>
+            <rect class="cover-scan" style="animation-delay:-3.5s" x="0" y="0" width="800" height="3" fill="rgba(56,189,248,.1)"/>
+            <rect width="800" height="450" fill="url(#tsScan)"/>
+            <rect width="800" height="450" fill="url(#tsVign)"/>
+          </svg>
+          <div class="cover-badges"><span class="badge badge-pc">PC • WEB</span><span class="badge badge-and">НОВИНКА</span></div>
+          <span class="badge-ver">v0.1.0</span>
+        </div>
+        <div class="game-body">
+          <div class="game-title-row">
+            <svg class="game-mark" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 4 41 14v20L24 44 7 34V14Z" fill="rgba(56,189,248,.1)" stroke="#38BDF8" stroke-width="2.5"/>
+              <path d="M18.5 15.5v17M30 15.5l-11 9 11 8.5" stroke="#7DD7FC" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="game-name">TACTICAL <span>SECTOR</span></h3>
+          </div>
+          <div class="game-tags">
+            <span class="tag">Киберпанк</span><span class="tag">Roguelite</span><span class="tag">Вид сверху</span><span class="tag">Процедурная генерация</span>
+          </div>
+          <p class="game-desc">Возьмите под контроль оборонительный <strong>дрон OP-01</strong> на захваченном сервере «Ядро-07». Вас ждут 4 процедурно генерируемых сектора, 3 вида энергетического оружия, интерактивный взлом схем доступа и 3 уровня сложности.</p>
+          <div class="game-actions">
+            <a class="btn btn-primary btn-block" href="https://gamejolt.com/games/tactical_sector/1132983" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5Z"/></svg>
+              Играть онлайн на ПК (v0.1.0)
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= О СТУДИИ И КОНТАКТЫ ================= -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="overline">Штаб студии // Связь</span>
+      <h2 class="section-title">О студии <span class="accent">и контакты</span></h2>
+      <p class="section-sub">Кто мы, что делаем и как с нами связаться — официальные каналы Krelvix Interactive Studio.</p>
+    </div>
+
+    <div class="about-intro glass reveal">
+      <div class="about-copy">
+        <p><strong>Krelvix Interactive Studio</strong> — независимая игровая инди-студия. Мы создаём игры с характером: тактические шутеры с честной раундовой экономикой и киберпанк-экшены с процедурной генерацией. Геймдизайн, 3D-арены, интерфейсы и стильный неон — всё делаем сами.</p>
+        <p>Наши проекты <strong>бесплатны</strong> и доступны на Android и ПК: скачивайте APK, запускайте онлайн-версии прямо в браузере и присоединяйтесь к сообществу — мы читаем каждый отзыв и выпускаем обновления.</p>
+        <div class="about-chips">
+          <span class="chip hot">НЕЗАВИСИМАЯ РАЗРАБОТКА</span>
+          <span class="chip">ANDROID + ПК</span>
+          <span class="chip">БЕСПЛАТНО ДЛЯ ВСЕХ</span>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num" data-count="2" data-suffix="">2</div>
+          <div class="stat-label">проекта</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="11" data-suffix="+">11+</div>
+          <div class="stat-label">уникальных 3D-арен</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="260" data-suffix="+">260+</div>
+          <div class="stat-label">процедурных скинов</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contacts-grid">
+      <a class="contact-card glass reveal" href="https://vk.ru/krelvixinteractivestudio" target="_blank" rel="noopener noreferrer" style="--d:.05s">
+        <svg class="cc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <svg class="cc-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <defs><linearGradient id="ccVk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33A1FF"/><stop offset="1" stop-color="#0066F5"/></linearGradient></defs>
+          <rect width="48" height="48" rx="13" fill="url(#ccVk)"/>
+          <text x="24" y="31" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="Arial,sans-serif">VK</text>
+        </svg>
+        <span class="cc-title">Сообщество ВКонтакте</span>
+        <span class="cc-sub">Новости, обновления, конкурсы и общение с командой студии.</span>
+        <span class="cc-link">vk.ru/krelvixinteractivestudio</span>
+      </a>
+
+      <a class="contact-card glass reveal" href="https://vk.me/krelvixinteractivestudio" target="_blank" rel="noopener noreferrer" style="--d:.12s">
+        <svg class="cc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <svg class="cc-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="rgba(56,189,248,.08)" stroke="rgba(56,189,248,.5)" stroke-width="1.5"/>
+          <path d="M12 16a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H22l-8 7v-7h-2a0 0 0 0 1 0 0Z" fill="rgba(56,189,248,.1)" stroke="#7DD7FC" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M18 19h12M18 24h8" stroke="#7DD7FC" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="cc-title">Сообщения сообщества</span>
+        <span class="cc-sub">Быстрый вопрос команде — ответим прямо в диалоге ВК.</span>
+        <span class="cc-link">vk.me/krelvixinteractivestudio</span>
+      </a>
+
+      <a class="contact-card glass reveal" href="https://gamejolt.com/@Krelvix" target="_blank" rel="noopener noreferrer" style="--d:.19s">
+        <svg class="cc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <svg class="cc-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <defs><linearGradient id="ccGj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DD7FC"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="#101B26" stroke="rgba(56,189,248,.45)" stroke-width="1.5"/>
+          <path d="M27 7 14 27h8l-4 14 17-21h-9l6-13Z" fill="url(#ccGj)"/>
+          <circle cx="37" cy="11" r="2" fill="#FF5500"/>
+        </svg>
+        <span class="cc-title">Профиль на Game Jolt</span>
+        <span class="cc-sub">Все игры студии, онлайн-версии и девлоги разработки.</span>
+        <span class="cc-link">gamejolt.com/@Krelvix</span>
+      </a>
+
+      <div class="contact-card glass support-card reveal" style="--d:.26s">
+        <div class="support-info">
+          <svg class="cc-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="46" height="46" rx="13" fill="rgba(255,85,0,.1)" stroke="rgba(255,85,0,.55)" stroke-width="1.5"/>
+            <rect x="11" y="15" width="26" height="19" rx="3.5" stroke="#FF8A3D" stroke-width="2.2"/>
+            <path d="M12.5 17.5 24 27l11.5-9.5" stroke="#FF8A3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <span class="cc-title">Техподдержка Krelvix</span>
+            <p class="cc-sub" style="margin-top:4px">Проблемы с установкой APK, баги, вылеты или предложения — напишите нам, и мы поможем.</p>
+            <div class="email-line">krelvix@ro.ru</div>
+          </div>
+        </div>
+        <div class="support-actions">
+          <a class="btn btn-primary btn-block" href="mailto:krelvix@ro.ru?subject=Техподдержка%20Krelvix">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6.5L20 7"/></svg>
+            Связаться с техподдержкой
+          </a>
+          <button type="button" class="btn btn-outline btn-block" id="copyEmailBtn">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Скопировать krelvix@ro.ru
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= ФУТЕР ================= -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z" fill="none" stroke="#38BDF8" stroke-opacity=".35" stroke-width="1.5"/>
+          <path d="M24 7 38.5 15.5v17L24 41 9.5 32.5v-17Z" fill="#FF5500"/>
+          <path d="M18.5 15.5v17M30.5 15.5 19 24.5l11.5 8.5" fill="none" stroke="#0D151E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-name" style="font-size:17px">KREL<em>VIX</em></div>
+          <div class="footer-tagline">ТАКТИКА • НЕОН • ИНДИ-ДУША</div>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#home">Главная</a>
+        <a href="#recommendations">Рекомендации</a>
+        <a href="#games">Наши игры</a>
+        <a href="#about">О студии и контакты</a>
+      </nav>
+      <div class="footer-social">
+        <a class="soc-btn" href="https://vk.ru/krelvixinteractivestudio" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <defs><linearGradient id="ftVk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33A1FF"/><stop offset="1" stop-color="#0066F5"/></linearGradient></defs>
+            <rect width="24" height="24" rx="6.5" fill="url(#ftVk)"/>
+            <text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Arial,sans-serif">VK</text>
+          </svg>
+        </a>
+        <a class="soc-btn" href="https://gamejolt.com/@Krelvix" target="_blank" rel="noopener noreferrer" aria-label="Game Jolt">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <defs><linearGradient id="ftGj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DD7FC"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
+            <rect x=".75" y=".75" width="22.5" height="22.5" rx="6" fill="#101B26" stroke="rgba(56,189,248,.45)" stroke-width="1.5"/>
+            <path d="M13.5 3.5 7 13.5h4l-2 7 8.5-10.5h-4.5l3-6.5Z" fill="url(#ftGj)"/>
+          </svg>
+        </a>
+        <a class="soc-btn" href="mailto:krelvix@ro.ru?subject=Техподдержка%20Krelvix" aria-label="Написать на почту">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FF8A3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6.5L20 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">© 2026 Krelvix Interactive Studio. Все права защищены.</p>
+      <button type="button" class="to-top" id="toTop">
+        Наверх
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= МОДАЛЬНЫЕ ОКНА ================= -->
+
+<!-- Обзор: Tactical Arena Android -->
+<div class="modal" id="modal-rec-arena" role="dialog" aria-modal="true" aria-labelledby="mt-rec-arena" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-dialog">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button type="button" class="modal-close" data-close aria-label="Закрыть окно">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-body">
+      <div class="m-eyebrow">Рекомендации // Android-хит</div>
+      <h3 class="m-title" id="mt-rec-arena">Хит на Android: Tactical Arena</h3>
+      <div class="m-badges"><span class="m-badge hot">v0.1.0</span><span class="m-badge">ANDROID</span><span class="m-badge">3D FPS</span><span class="m-badge">ОНЛАЙН + APK</span></div>
+      <p class="m-p"><strong>Tactical Arena</strong> — полноценный тактический 3D-шутер, который помещается в кармане. Мобильная версия переносит на смартфон всю классическую механику: закладку и обезвреживание заряда, раундовую экономику и матчи до 8 побед на 11 уникальных 3D-аренах.</p>
+      <ul class="m-list">
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Сенсорное управление:</strong> виртуальный стик движения слева, зона обзора справа, отдельные кнопки огня, прицеливания, прыжка, приседа и перезарядки.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Редактор HUD:</strong> перемещайте и масштабируйте любые элементы интерфейса, настраивайте прозрачность и сохраняйте раскладку под свой хват.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Полный арсенал:</strong> 260 процедурных скинов, 55 достижений и умные боты для тренировок в любом месте.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Два способа играть:</strong> установите APK с Яндекс Диска или запускайте онлайн-версию без установки.</span></li>
+      </ul>
+      <div class="m-tip">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/></svg>
+        <span><strong>Совет:</strong> начните с раскладки «два больших пальца» и средней чувствительности обзора, затем подстройте размер кнопок огня и прицела в редакторе HUD.</span>
+      </div>
+      <div class="m-actions">
+        <a class="btn btn-primary btn-block" href="https://gamejolt.com/games/tactical_arena_android/1129056" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5Z"/></svg>
+          Быстрый запуск: играть онлайн (Android)
+        </a>
+        <button type="button" class="btn btn-outline btn-block" data-modal-open="apk">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Скачать APK с инструкцией
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Обзор: Tactical Sector -->
+<div class="modal" id="modal-rec-sector" role="dialog" aria-modal="true" aria-labelledby="mt-rec-sector" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-dialog">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button type="button" class="modal-close" data-close aria-label="Закрыть окно">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-body">
+      <div class="m-eyebrow">Рекомендации // ПК-новинка</div>
+      <h3 class="m-title" id="mt-rec-sector">Новинка для ПК: Tactical Sector</h3>
+      <div class="m-badges"><span class="m-badge hot">v0.1.0</span><span class="m-badge">ПК • БРАУЗЕР</span><span class="m-badge">КИБЕРПАНК</span><span class="m-badge">ROGUELITE</span></div>
+      <p class="m-p">Сервер <strong>«Ядро-07»</strong> захвачен. Последний рубеж обороны — дрон <strong>OP-01</strong>, и управляете им вы. Tactical Sector — киберпанк-roguelite с видом сверху, где каждый забег по захваченным секторам уникален, а смерть — лишь повод пересобрать билд.</p>
+      <ul class="m-list">
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>4 процедурных сектора:</strong> планировка, угрозы и маршруты генерируются заново в каждом забеге.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>3 вида энергетического оружия:</strong> собирайте комбинации под свой стиль — от точечного прожига до веерного подавления.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Интерактивный взлом схем доступа:</strong> мини-головоломки открывают путь к ядру сервера.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>3 уровня сложности:</strong> от спокойной разведки до режима, где ошибаться нельзя.</span></li>
+      </ul>
+      <div class="m-tip">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/></svg>
+        <span><strong>Совет:</strong> перед взломом схемы зачистите сектор — во время подключения OP-01 уязвим, а прерванный взлом поднимает тревогу.</span>
+      </div>
+      <div class="m-actions">
+        <a class="btn btn-primary btn-block" href="https://gamejolt.com/games/tactical_sector/1132983" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5Z"/></svg>
+          Быстрый запуск: играть на ПК
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Гид по картам -->
+<div class="modal" id="modal-rec-maps" role="dialog" aria-modal="true" aria-labelledby="mt-rec-maps" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-dialog">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button type="button" class="modal-close" data-close aria-label="Закрыть окно">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-body">
+      <div class="m-eyebrow">Гайд // Подборка карт</div>
+      <h3 class="m-title" id="mt-rec-maps">Подборка лучших 3D-арен</h3>
+      <div class="m-badges"><span class="m-badge">TACTICAL ARENA</span><span class="m-badge hot">4 КАРТЫ</span><span class="m-badge">ГАЙД</span></div>
+      <p class="m-p">Из 11 арен Tactical Arena мы отобрали четыре самые показательные — на них быстрее всего прокачивается понимание таймингов, прострелов и ротаций.</p>
+
+      <div class="map-item">
+        <svg class="map-thumb" viewBox="0 0 96 64" aria-hidden="true">
+          <rect x="4" y="4" width="88" height="56" rx="4" fill="#0B141F" stroke="rgba(56,189,248,.5)"/>
+          <rect x="40" y="12" width="16" height="40" fill="rgba(56,189,248,.12)"/>
+          <rect x="10" y="10" width="16" height="12" fill="none" stroke="#FF5500"/><text x="18" y="19" text-anchor="middle" font-size="8" font-weight="700" fill="#FF8A3D">A</text>
+          <rect x="70" y="42" width="16" height="12" fill="none" stroke="#FF5500"/><text x="78" y="51" text-anchor="middle" font-size="8" font-weight="700" fill="#FF8A3D">B</text>
+          <path d="M30 24h8M58 40h8M30 44h8M58 20h8" stroke="rgba(56,189,248,.6)"/>
+          <circle cx="48" cy="8" r="2" fill="#FF8A3D"/><circle cx="48" cy="56" r="2" fill="#7DD7FC"/>
+        </svg>
+        <div>
+          <div class="map-name">Цитадель Альфа</div>
+          <div class="map-meta">Классика • 2 точки закладки</div>
+          <p class="map-desc">Эталонная соревновательная арена: длинный центральный мид, симметричные фланги и укреплённые пленты A и B. Идеальна для отработки базовых таймингов и перестрелок на средней дистанции.</p>
+          <p class="map-tip">Совет: закрывайте мид дымом СМ-3 и не выходите на открытую аллею без флешки ФБ-2.</p>
+        </div>
+      </div>
+
+      <div class="map-item">
+        <svg class="map-thumb" viewBox="0 0 96 64" aria-hidden="true">
+          <rect x="4" y="4" width="88" height="56" rx="4" fill="#0B141F" stroke="rgba(56,189,248,.5)"/>
+          <rect x="4" y="50" width="88" height="10" fill="rgba(56,189,248,.14)"/>
+          <g fill="rgba(56,189,248,.15)" stroke="rgba(56,189,248,.55)">
+            <rect x="12" y="12" width="16" height="7"/><rect x="34" y="16" width="16" height="7"/><rect x="60" y="10" width="16" height="7"/>
+            <rect x="20" y="30" width="16" height="7"/><rect x="48" y="32" width="16" height="7"/><rect x="72" y="28" width="14" height="7"/>
+          </g>
+          <path d="M8 46 84 22" stroke="rgba(255,138,61,.6)" stroke-dasharray="3 3"/>
+          <rect x="10" y="38" width="10" height="9" fill="none" stroke="#FF5500"/><text x="15" y="45" text-anchor="middle" font-size="7" font-weight="700" fill="#FF8A3D">A</text>
+          <rect x="76" y="40" width="10" height="9" fill="none" stroke="#FF5500"/><text x="81" y="47" text-anchor="middle" font-size="7" font-weight="700" fill="#FF8A3D">B</text>
+        </svg>
+        <div>
+          <div class="map-name">Неоновый Док</div>
+          <div class="map-meta">Порт • Ближний бой</div>
+          <p class="map-desc">Портовая арена под неоновыми вывесками: лабиринты контейнеров, краны и узкие проходы. Дистанции короткие, углы плотные — здесь решают реакция, звук и грамотные фланги.</p>
+          <p class="map-tip">Совет: слушайте шаги между контейнерами и «нарезайте» углы коротко — широкие выходы здесь наказываются мгновенно.</p>
+        </div>
+      </div>
+
+      <div class="map-item">
+        <svg class="map-thumb" viewBox="0 0 96 64" aria-hidden="true">
+          <rect x="4" y="4" width="88" height="56" rx="4" fill="#0B141F" stroke="rgba(56,189,248,.5)"/>
+          <circle cx="48" cy="32" r="22" fill="none" stroke="rgba(56,189,248,.6)"/>
+          <circle cx="48" cy="32" r="10" fill="rgba(56,189,248,.1)" stroke="rgba(56,189,248,.5)"/>
+          <path d="M48 10v-4M48 54v4M26 32h-14M70 32h14" stroke="rgba(56,189,248,.6)"/>
+          <rect x="20" y="12" width="10" height="9" fill="none" stroke="#FF5500"/><text x="25" y="19" text-anchor="middle" font-size="7" font-weight="700" fill="#FF8A3D">A</text>
+          <rect x="66" y="43" width="10" height="9" fill="none" stroke="#FF5500"/><text x="71" y="50" text-anchor="middle" font-size="7" font-weight="700" fill="#FF8A3D">B</text>
+          <circle cx="48" cy="32" r="2" fill="#FF8A3D"/>
+        </svg>
+        <div>
+          <div class="map-name">Станция Орбита</div>
+          <div class="map-meta">Космос • Прострелы</div>
+          <p class="map-desc">Орбитальная станция с кольцевыми коридорами и открытым атриумом в центре. Кольцо даёт безопасные ротации, а прострелы через центр держат в напряжении обе команды.</p>
+          <p class="map-tip">Совет: играйте от укрытий на длинных линиях и берегите гранаты для ротаций по кольцу — открытые переходы простреливаются.</p>
+        </div>
+      </div>
+
+      <div class="map-item">
+        <svg class="map-thumb" viewBox="0 0 96 64" aria-hidden="true">
+          <rect x="4" y="4" width="88" height="56" rx="4" fill="#0B141F" stroke="rgba(56,189,248,.5)"/>
+          <path d="M20 40 26 22l14-8 20 2 14 10 2 16-12 10-26 2Z" fill="rgba(255,85,0,.07)" stroke="rgba(255,138,61,.6)"/>
+          <circle cx="48" cy="34" r="8" fill="rgba(255,85,0,.3)"/>
+          <circle cx="48" cy="34" r="3" fill="#FF5500"/>
+          <path d="M24 26l4-3M68 24l4 3M30 48l4 2M62 48l4-2" stroke="rgba(56,189,248,.6)"/>
+          <rect x="12" y="12" width="10" height="9" fill="none" stroke="#FF5500"/><text x="17" y="19" text-anchor="middle" font-size="7" font-weight="700" fill="#FF8A3D">A</text>
+          <rect x="74" y="12" width="10" height="9" fill="none" stroke="#FF5500"/><text x="79" y="19" text-anchor="middle" font-size="7" font-weight="700" fill="#FF8A3D">B</text>
+        </svg>
+        <div>
+          <div class="map-name">Кратер Вулкана</div>
+          <div class="map-meta">Открытая арена • Высоты</div>
+          <p class="map-desc">Арена в кальдере вулкана: скалы, перепады высот и лавовое свечение в разломах. Самая «дальнобойная» карта подборки — здесь правят позиции, разведка и терпение.</p>
+          <p class="map-tip">Совет: занимайте высоты заранее и следите за флангами — кратер жестоко наказывает за туннельное зрение.</p>
+        </div>
+      </div>
+
+      <div class="m-actions" style="margin-top:16px">
+        <a class="btn btn-primary btn-block" href="https://gamejolt.com/games/tactical_arena/1127449" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5Z"/></svg>
+          Проверить себя: играть в Tactical Arena
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Тактика новичкам -->
+<div class="modal" id="modal-rec-tactics" role="dialog" aria-modal="true" aria-labelledby="mt-rec-tactics" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-dialog">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button type="button" class="modal-close" data-close aria-label="Закрыть окно">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-body">
+      <div class="m-eyebrow">Обучение // База тактики</div>
+      <h3 class="m-title" id="mt-rec-tactics">Тактика и советы новичкам</h3>
+      <div class="m-badges"><span class="m-badge">TACTICAL ARENA</span><span class="m-badge hot">ЭКОНОМИКА</span><span class="m-badge">ГРАНАТЫ</span><span class="m-badge">ПРИЦЕЛ</span></div>
+
+      <div class="tactic-block">
+        <div class="tb-head">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>
+          <h4>Раундовая экономика</h4>
+        </div>
+        <ul class="m-list">
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Проиграли раунд — устройте эко:</strong> сэкономьте деньги, чтобы следующим раундом вся команда вышла на полноценный фулл-бай.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Покупайте синхронно:</strong> одиночная закупка «на последние» ломает экономику всей команды на два-три раунда вперёд.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Играйте от цели:</strong> закладка и обезвреживание заряда дают бонусные деньги — победа по задаче выгоднее охоты за фрагами.</span></li>
+        </ul>
+      </div>
+
+      <div class="tactic-block">
+        <div class="tb-head">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="14" r="6.5"/><rect x="8.5" y="4" width="5" height="4" rx="1"/><path d="M13.5 5h4M18 5v3"/></svg>
+          <h4>Гранаты: ОФ-1 / ФБ-2 / СМ-3</h4>
+        </div>
+        <div class="grenade-row"><span class="g-badge g-of">ОФ-1</span><span><strong>Осколочно-фугасная.</strong> Урон по площади: выкуривайте противника из-за укрытий, добивайте просаженный HP и зачищайте типовые позиции перед заходом на плент.</span></div>
+        <div class="grenade-row"><span class="g-badge g-fb">ФБ-2</span><span><strong>Светошумовая.</strong> Ослепляет всех, кто смотрит на взрыв. Заходите сразу после хлопка, кидайте от стены или из-за угла — и не флешите своих.</span></div>
+        <div class="grenade-row"><span class="g-badge g-sm">СМ-3</span><span><strong>Дымовая.</strong> Режет прострелы и视野 обзора: прикрывайте закладку, обезвреживание заряда и переходы через открытые участки карты.</span></div>
+      </div>
+
+      <div class="tactic-block">
+        <div class="tb-head">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+          <h4>Настройка прицела</h4>
+        </div>
+        <ul class="m-list">
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Контрастный цвет:</strong> неоново-голубой или зелёный читаются лучше всего и на тёмных аренах, и на неоне Дока.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Компактный крест или точка:</strong> чем меньше прицел, тем точнее контроль головы на дистанции.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Прицел на уровне головы заранее:</strong> ведите его по линии голов на углах — выигрывайте дуэль ещё до её начала.</span></li>
+        </ul>
+      </div>
+
+      <div class="m-tip">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/></svg>
+        <span><strong>Тренировка:</strong> 15 минут разминки с умными ботами Tactical Arena — префайры, тайминги и контроль отдачи решают больше, чем «удачный раунд».</span>
+      </div>
+      <div class="m-actions">
+        <a class="btn btn-primary btn-block" href="https://gamejolt.com/games/tactical_arena_android/1129056" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5Z"/></svg>
+          Применить на практике: играть онлайн
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Установка APK -->
+<div class="modal" id="modal-apk" role="dialog" aria-modal="true" aria-labelledby="mt-apk" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-dialog">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button type="button" class="modal-close" data-close aria-label="Закрыть окно">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-body">
+      <div class="m-eyebrow">Загрузка // Android APK</div>
+      <h3 class="m-title" id="mt-apk">Установка Tactical Arena на Android</h3>
+      <div class="m-badges"><span class="m-badge hot">APK</span><span class="m-badge">ANDROID</span><span class="m-badge">ЯНДЕКС ДИСК</span></div>
+      <p class="m-p">Пошаговая инструкция — установка займёт пару минут:</p>
+      <ol class="steps">
+        <li class="step"><span class="step-num">1</span><p>Нажмите <strong>«Скачать с Яндекс Диска»</strong> ниже и дождитесь полной загрузки APK-файла.</p></li>
+        <li class="step"><span class="step-num">2</span><p>Откройте скачанный файл. Android выдаст предупреждение — нажмите <strong>«Настройки»</strong> в появившемся окне.</p></li>
+        <li class="step"><span class="step-num">3</span><p><strong>Разрешите установку из неизвестных источников</strong> в настройках Android для вашего браузера или файлового менеджера (пункт «Установка неизвестных приложений»).</p></li>
+        <li class="step"><span class="step-num">4</span><p>Вернитесь к файлу, нажмите <strong>«Установить»</strong>, а после установки — <strong>«Открыть»</strong>.</p></li>
+        <li class="step"><span class="step-num">5</span><p>Готово! Настройте сенсорное управление и раскладку в <strong>редакторе HUD</strong> под свой хват — и в бой.</p></li>
+      </ol>
+      <div class="m-warn">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2Z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".5" fill="currentColor"/></svg>
+        <span><strong>Безопасность:</strong> скачивайте APK только с официальных ресурсов Krelvix. После установки разрешение на неизвестные источники можно отключить обратно.</span>
+      </div>
+      <div class="m-actions">
+        <a class="btn btn-primary btn-block btn-lg" href="https://disk.yandex.ru/d/qpXiJ0CGQk-yFQ" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Скачать с Яндекс Диска
+        </a>
+        <a class="btn btn-outline btn-block" href="https://gamejolt.com/games/tactical_arena_android/1129056" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5Z"/></svg>
+          Играть онлайн без установки
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="toast-ico" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="11" fill="rgba(255,85,0,.15)" stroke="#FF5500" stroke-width="1.5"/>
+    <path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#FF8A3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span id="toastText">Почта скопирована в буфер обмена</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isMobile = function () { return window.matchMedia('(max-width: 767px)').matches; };
+
+  /* ============================================================
+     1. ФОНОВЫЕ ЧАСТИЦЫ (canvas)
+     ============================================================ */
+  var canvas = $('#bgCanvas');
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, particles = [], rafId = null;
+
+  function resizeCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initParticles();
+  }
+
+  function initParticles() {
+    particles = [];
+    if (prefersReduced) { ctx.clearRect(0, 0, W, H); return; }
+    var count = Math.min(80, Math.floor((W * H) / 20000));
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.6 + 0.6,
+        o: Math.random() * 0.45 + 0.2,
+        c: Math.random() < 0.22 ? '255,85,0' : '56,189,248'
+      });
+    }
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, W, H);
+    var i, j, p, q, dx, dy, d2, a;
+    for (i = 0; i < particles.length; i++) {
+      p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + p.c + ',' + p.o + ')';
+      ctx.fill();
+    }
+    for (i = 0; i < particles.length; i++) {
+      for (j = i + 1; j < particles.length; j++) {
+        p = particles[i]; q = particles[j];
+        dx = p.x - q.x; dy = p.y - q.y;
+        d2 = dx * dx + dy * dy;
+        if (d2 < 12100) {
+          a = (1 - Math.sqrt(d2) / 110) * 0.13;
+          ctx.strokeStyle = 'rgba(56,189,248,' + a.toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.stroke();
+        }
+      }
+    }
+    rafId = window.requestAnimationFrame(drawParticles);
+  }
+
+  resizeCanvas();
+  if (!prefersReduced) drawParticles();
+  window.addEventListener('resize', resizeCanvas);
+  document.addEventListener('visibilitychange', function () {
+    if (prefersReduced) return;
+    if (document.hidden) {
+      if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
+    } else if (!rafId) {
+      drawParticles();
+    }
+  });
+
+  /* ============================================================
+     2. ШАПКА + SCROLL-SPY (подсветка активного пункта меню)
+     ============================================================ */
+  var header = $('#siteHeader');
+  var spySections = $$('main section[id]');
+  var navLinks = $$('[data-section]');
+  var spyTick = false;
+
+  function updateScrollState() {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+    var probe = window.innerHeight * 0.38;
+    var current = spySections.length ? spySections[0].id : 'home';
+    for (var i = 0; i < spySections.length; i++) {
+      if (spySections[i].getBoundingClientRect().top <= probe) current = spySections[i].id;
+    }
+    if (Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 2) {
+      current = spySections[spySections.length - 1].id;
+    }
+    navLinks.forEach(function (link) {
+      var on = link.getAttribute('data-section') === current;
+      link.classList.toggle('active', on);
+      if (on) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  window.addEventListener('scroll', function () {
+    if (spyTick) return;
+    spyTick = true;
+    window.requestAnimationFrame(function () { spyTick = false; updateScrollState(); });
+  }, { passive: true });
+  window.addEventListener('resize', updateScrollState);
+  updateScrollState();
+
+  /* ============================================================
+     3. REVEAL-АНИМАЦИИ ПРИ ПРОКРУТКЕ (IntersectionObserver)
+     ============================================================ */
+  var revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window && !prefersReduced) {
+    document.documentElement.classList.add('reveal-init');
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  /* ============================================================
+     4. АНИМИРОВАННЫЕ СЧЁТЧИКИ СТАТИСТИКИ
+     ============================================================ */
+  function runCounter(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (prefersReduced) { el.textContent = target + suffix; return; }
+    var duration = 1500;
+    var start = performance.now();
+    function tick(now) {
+      var p = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  var statNums = $$('.stat-num');
+  if ('IntersectionObserver' in window) {
+    var statObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          runCounter(entry.target);
+          statObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    statNums.forEach(function (el) { statObserver.observe(el); });
+  } else {
+    statNums.forEach(runCounter);
+  }
+
+  /* ============================================================
+     5. МОБИЛЬНАЯ СВАЙП-КАРУСЕЛЬ РЕКОМЕНДАЦИЙ + ТОЧКИ
+     ============================================================ */
+  var track = $('#recTrack');
+  var recCards = $$('.rec-card', track);
+  var dotsWrap = $('#recDots');
+
+  recCards.forEach(function (card, index) {
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'rec-dot' + (index === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Показать карточку ' + (index + 1) + ' из ' + recCards.length);
+    dot.addEventListener('click', function () {
+      var offset = recCards[index].offsetLeft - recCards[0].offsetLeft;
+      track.scrollTo({ left: offset, behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+    dotsWrap.appendChild(dot);
+  });
+
+  var recDots = $$('.rec-dot', dotsWrap);
+  var dotTick = false;
+  track.addEventListener('scroll', function () {
+    if (dotTick) return;
+    dotTick = true;
+    window.requestAnimationFrame(function () {
+      dotTick = false;
+      if (recCards.length < 2) return;
+      var span = recCards[1].offsetLeft - recCards[0].offsetLeft;
+      if (span <= 0) return;
+      var idx = Math.max(0, Math.min(recCards.length - 1, Math.round(track.scrollLeft / span)));
+      recDots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+    });
+  }, { passive: true });
+
+  /* ============================================================
+     6. RIPPLE-ЭФФЕКТ + ТАКТИЛЬНЫЙ ОТКЛИК
+     ============================================================ */
+  var rippleSelector = '.btn, .rec-card, .contact-card, .bnav-link, .nav-link, .soc-btn, .to-top';
+  $$(rippleSelector).forEach(function (el) {
+    el.addEventListener('pointerdown', function (e) {
+      var rect = el.getBoundingClientRect();
+      var d = Math.max(rect.width, rect.height) * 2.1;
+      var cx = (e.clientX || rect.left + rect.width / 2);
+      var cy = (e.clientY || rect.top + rect.height / 2);
+      var span = document.createElement('span');
+      span.className = 'ripple';
+      span.style.width = d + 'px';
+      span.style.height = d + 'px';
+      span.style.left = (cx - rect.left - d / 2) + 'px';
+      span.style.top = (cy - rect.top - d / 2) + 'px';
+      el.appendChild(span);
+      span.addEventListener('animationend', function () { span.remove(); });
+      if (window.matchMedia('(pointer: coarse)').matches && navigator.vibrate) {
+        try { navigator.vibrate(8); } catch (err) { /* вибрация недоступна */ }
+      }
+    });
+  });
+
+  /* ============================================================
+     7. МОДАЛЬНЫЕ ОКНА / BOTTOM SHEET
+     ============================================================ */
+  var activeModal = null;
+  var lastFocus = null;
+  var FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+  function openModal(id) {
+    var modal = document.getElementById('modal-' + id);
+    if (!modal || activeModal === modal) return;
+    if (activeModal) {
+      activeModal.classList.remove('open');
+      activeModal.setAttribute('aria-hidden', 'true');
+    } else {
+      lastFocus = document.activeElement;
+    }
+    activeModal = modal;
+    modal.setAttribute('aria-hidden', 'false');
+    void modal.offsetWidth; /* перезапуск transition */
+    modal.classList.add('open');
+    document.body.classList.add('locked');
+    var body = $('.modal-body', modal);
+    if (body) body.scrollTop = 0;
+    var closeBtn = $('.modal-close', modal);
+    if (closeBtn) {
+      window.setTimeout(function () {
+        try { closeBtn.focus({ preventScroll: true }); } catch (err) { closeBtn.focus(); }
+      }, 90);
+    }
+  }
+
+  function closeModal() {
+    if (!activeModal) return;
+    var modal = activeModal;
+    activeModal = null;
+    modal.classList.remove('open');
+    document.body.classList.remove('locked');
+    var dialog = $('.modal-dialog', modal);
+    if (dialog) { dialog.style.transform = ''; dialog.style.transition = ''; }
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      try { lastFocus.focus({ preventScroll: true }); } catch (err) { lastFocus.focus(); }
+    }
+    lastFocus = null;
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  $$('[data-modal-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openModal(btn.getAttribute('data-modal-open')); });
+  });
+
+  $$('.modal').forEach(function (modal) {
+    $$('[data-close]', modal).forEach(function (el) {
+      el.addEventListener('click', closeModal);
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!activeModal) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === 'Tab') {
+      var focusables = $$(FOCUSABLE, activeModal).filter(function (el) { return el.offsetParent !== null; });
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  /* Свайп вниз для закрытия Bottom Sheet на смартфоне */
+  $$('.modal').forEach(function (modal) {
+    var dialog = $('.modal-dialog', modal);
+    var handle = $('.sheet-handle', modal);
+    if (!dialog || !handle) return;
+    var dragging = false, startY = 0, deltaY = 0;
+
+    handle.addEventListener('pointerdown', function (e) {
+      if (!isMobile() || activeModal !== modal) return;
+      dragging = true;
+      startY = e.clientY;
+      deltaY = 0;
+      dialog.style.transition = 'none';
+      try { handle.setPointerCapture(e.pointerId); } catch (err) { /* без захвата */ }
+    });
+    handle.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      deltaY = Math.max(0, e.clientY - startY);
+      dialog.style.transform = 'translateY(' + deltaY + 'px)';
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      dialog.style.transition = '';
+      dialog.style.transform = '';
+      if (deltaY > 110) closeModal();
+    }
+    handle.addEventListener('pointerup', endDrag);
+    handle.addEventListener('pointercancel', endDrag);
+  });
+
+  /* ============================================================
+     8. КОПИРОВАНИЕ ПОЧТЫ + TOAST
+     ============================================================ */
+  var toast = $('#toast');
+  var toastText = $('#toastText');
+  var toastTimer = null;
+
+  function showToast(message) {
+    toastText.textContent = message;
+    toast.classList.add('show');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.classList.remove('show'); }, 2600);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    ta.style.left = '-999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (err) { /* не поддерживается */ }
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  $('#copyEmailBtn').addEventListener('click', function () {
+    copyText('krelvix@ro.ru').then(function (ok) {
+      showToast(ok ? 'Почта скопирована в буфер обмена' : 'Скопируйте вручную: krelvix@ro.ru');
+    });
+  });
+
+  /* ============================================================
+     9. КНОПКА «НАВЕРХ»
+     ============================================================ */
+  $('#toTop').addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
